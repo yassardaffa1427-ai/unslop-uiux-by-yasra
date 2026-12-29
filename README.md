@@ -30,6 +30,7 @@
 | 6 | `modules/landing-page-design/` & `modules/figma-designer/` | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | Sistem desain landing page anti-slop, conversion copywriting, visual tokens & Figma design workflow |
 | 7 | `modules/ui-video-showcase/` | [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) | Mengubah section React menjadi video produk sinematik 1080p MP4 (3D tilt, camera tour, depth of field) |
 | 8 | `modules/audit-website/` | [squirrelscan/skills](https://github.com/squirrelscan/skills) | Website QA audit loop (380+ rules): `audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan` |
+| 9 | `modules/soft-bento-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Tactile Bento & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -53,6 +54,7 @@ unslop-uiux-by-yasra/
 │   ├── figma-designer/               # Skill desain Figma
 │   ├── landing-page-design/          # Skill landing page anti-slop
 │   ├── remotion-best-practices/      # Router & referensi skill Remotion
+│   ├── soft-bento-ui/                # Aturan UI Soft Tactile Bento & Clean SaaS
 │   └── ui-video-showcase/            # Skill render video showcase React -> MP4
 └── references/
     ├── motion.md                     # Referensi Motion (React/JS/Vue)

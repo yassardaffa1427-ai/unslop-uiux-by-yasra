@@ -18,6 +18,7 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 
 | Task / Phase | Load This File | Source |
 |---|---|---|
+| **Soft tactile bento UI, clean SaaS grids, KPI/funnel cards & mobile onboarding** | [soft-bento-ui](./modules/soft-bento-ui/SKILL.md) | Curated by `yassardaffa1427-ai` |
 | **Landing pages, marketing sites, copy & strict visual tokens** | [landing-page-design](./modules/landing-page-design/SKILL.md) | `elayadesign/ai-design-skills` |
 | **Figma design systems, variables, auto layout & components** | [figma-designer](./modules/figma-designer/SKILL.md) | `elayadesign/ai-design-skills` |
 | **AI agent UI (runs, tool calls, traces, handoffs, approvals)** | [affectui](./modules/affectui/SKILL.md) | `flohoeller/affectui` |
@@ -39,6 +40,7 @@ When a user asks to build, redesign, polish, showcase, or audit a product UI, fo
 
 1. **Strategy & Visual System (Anti-Slop Foundation)**
    - For web pages/landing pages: load [landing-page-design](./modules/landing-page-design/SKILL.md) before writing copy, choosing sections, typography, spacing, radius, colors, or icons.
+   - For the signature **Soft Tactile Bento & Clean SaaS** aesthetic (pastel radial visual stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, mobile onboarding): load [soft-bento-ui](./modules/soft-bento-ui/SKILL.md).
    - For Figma work: load [figma-designer](./modules/figma-designer/SKILL.md).
 2. **AI Agent UI & Specialized Components**
    - If the UI surfaces agent runs, tool calls, traces, approvals, context, or AI chat: load [affectui](./modules/affectui/SKILL.md) and its [checklist](./modules/affectui/checklist.md) and [theming](./modules/affectui/theming.md).
