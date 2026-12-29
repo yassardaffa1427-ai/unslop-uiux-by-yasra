@@ -2,11 +2,12 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
-## [v1.1.0] - 2026-12-29
+## [v1.1.0] - 2026-12-30
 
 ### Added
-- **`modules/soft-bento-ui/SKILL.md`** — curated UI style rulebook extracted from 11 real-world SaaS, bento grid, analytics KPI/funnel, process card, stacked folder, and mobile onboarding references.
-- Wired `soft-bento-ui` into the root `SKILL.md` router and `README.md`.
+- **`modules/soft-polished-ui/SKILL.md`** — curated **Soft Polished UI** style rulebook extracted from 11 real-world SaaS, bento grid, analytics KPI/funnel, process card, stacked folder, and mobile onboarding references (renamed from `soft-bento-ui`).
+- Added 3 Figma dashboard example outputs under `assets/soft-polished-ui/` (`weather-kpi-funnel.jpg`, `email-analytics-dashboard.jpg`, `learning-platform-dashboard.jpg`) and linked them in `README.md` and `modules/soft-polished-ui/SKILL.md`.
+- Wired `soft-polished-ui` into the root `SKILL.md` router and `README.md`.
 - Added Budgea Figma UI example screenshot (`assets/budgea-figma-example.jpg`) to `README.md`.
 
 ## [v1.0.0] - 2026-12-29

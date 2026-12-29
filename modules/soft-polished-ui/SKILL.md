@@ -1,7 +1,7 @@
 ---
-name: soft-bento-ui
+name: soft-polished-ui
 description: >-
-  Soft Tactile Bento & Clean SaaS UI design system derived from curated web, dashboard,
+  Soft Polished UI & Clean SaaS design system derived from curated web, dashboard,
   analytics, and mobile product references. Covers off-white layered surfaces, pastel
   radial-glow card stages, 3+2 bento grids, mini-UI vignettes, pill-first navigation,
   tabular KPI progress/funnel cards with barcode sparklines, stacked folder cards,
@@ -10,7 +10,7 @@ description: >-
   process steps, onboarding flows, or modern playful-clean mobile apps.
 ---
 
-# Soft Tactile Bento UI
+# Soft Polished UI
 
 A clean, modern, high-craft UI system built on **airy off-white canvases**, **crisp pure-white rounded cards**, **pastel visual stages**, **pill-first controls**, and **high-contrast near-black anchor CTAs**.
 
@@ -211,3 +211,16 @@ Use concentric border radii (`outer radius = inner radius + padding`):
   --shadow-float: 0 6px 18px -6px rgba(15, 23, 42, 0.12), 0 1px 3px rgba(15, 23, 42, 0.06);
 }
 ```
+
+---
+
+## 8. Example Outputs
+
+Real Figma dashboards built with the **Soft Polished UI** rules:
+
+- **Weather Widgets + Total Project KPI + Engagement Funnel:**
+  ![Weather KPI and Engagement Funnel](../../assets/soft-polished-ui/weather-kpi-funnel.jpg)
+- **Email Performance Analytics (Honeycomb Chart, Delivery Heatmap & Journey Metrics):**
+  ![Email Analytics Dashboard](../../assets/soft-polished-ui/email-analytics-dashboard.jpg)
+- **Learning Platform Dashboard (Courses Rate, Top Learners & Radial Trends):**
+  ![Learning Platform Dashboard](../../assets/soft-polished-ui/learning-platform-dashboard.jpg)

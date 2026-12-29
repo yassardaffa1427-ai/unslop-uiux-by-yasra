@@ -16,6 +16,29 @@
   <sub>Contoh desain layar aplikasi finansial <b>Budgea / Beranda</b> di Figma (hierarchy bersih, visual hero ilustratif, grafik pengeluaran & daftar transaksi rapi).</sub>
 </p>
 
+### Contoh Hasil Modul `soft-polished-ui`
+
+<p align="center">
+  <img src="./assets/soft-polished-ui/weather-kpi-funnel.jpg" alt="Soft Polished UI - Weather Widgets, Total Project KPI & Engagement Funnel" width="100%" />
+</p>
+<p align="center">
+  <sub>Widget cuaca (Temperature, Humidity, Pressure, UV Index, Wind, Sunrise/Sunset), <b>Total Project KPI</b>, dan <b>Engagement Funnel</b>.</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/soft-polished-ui/email-analytics-dashboard.jpg" alt="Soft Polished UI - Email Analytics Dashboard" width="100%" />
+</p>
+<p align="center">
+  <sub>Dashboard analitik email: <b>Drafts & Performance Honeycomb</b>, <b>Delivery Heatmap</b>, <b>Onboarding Campaign</b>, <b>Leaderboard</b>, dan <b>Journey Metrics</b>.</sub>
+</p>
+
+<p align="center">
+  <img src="./assets/soft-polished-ui/learning-platform-dashboard.jpg" alt="Soft Polished UI - Learning Platform Dashboard" width="100%" />
+</p>
+<p align="center">
+  <sub>Dashboard platform belajar: <b>Learners on the Platform</b>, <b>Courses Rate</b>, <b>Top Learners</b>, dan <b>Learner Trends</b> radial chart.</sub>
+</p>
+
 ---
 
 ## Isi & Sumber (8 Repositori)
@@ -30,7 +53,7 @@
 | 6 | `modules/landing-page-design/` & `modules/figma-designer/` | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | Sistem desain landing page anti-slop, conversion copywriting, visual tokens & Figma design workflow |
 | 7 | `modules/ui-video-showcase/` | [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) | Mengubah section React menjadi video produk sinematik 1080p MP4 (3D tilt, camera tour, depth of field) |
 | 8 | `modules/audit-website/` | [squirrelscan/skills](https://github.com/squirrelscan/skills) | Website QA audit loop (380+ rules): `audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan` |
-| 9 | `modules/soft-bento-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Tactile Bento & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
+| 9 | `modules/soft-polished-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Polished UI & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -47,14 +70,15 @@ unslop-uiux-by-yasra/
 ├── scripts/
 │   └── validate_skill.py             # Validator frontmatter & local markdown links
 ├── assets/
-│   └── budgea-figma-example.jpg      # Contoh hasil desain UI di Figma
+│   ├── budgea-figma-example.jpg      # Contoh hasil desain UI di Figma
+│   └── soft-polished-ui/             # Contoh hasil modul soft-polished-ui
 ├── modules/
 │   ├── affectui/                     # Skill resmi affectUI
 │   ├── audit-website/                # Koleksi skill audit website squirrelscan
 │   ├── figma-designer/               # Skill desain Figma
 │   ├── landing-page-design/          # Skill landing page anti-slop
 │   ├── remotion-best-practices/      # Router & referensi skill Remotion
-│   ├── soft-bento-ui/                # Aturan UI Soft Tactile Bento & Clean SaaS
+│   ├── soft-polished-ui/             # Aturan UI Soft Polished UI & Clean SaaS
 │   └── ui-video-showcase/            # Skill render video showcase React -> MP4
 └── references/
     ├── motion.md                     # Referensi Motion (React/JS/Vue)
