@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to `unslop-UIUX` are documented here.
+
+## [v1.0.0] - 2026-12-29
+
+### Added
+- **Unified `unslop-uiux` master skill (`SKILL.md`)** with progressive-disclosure routing across design, AI-agent UI, motion, video showcase, and website QA audits.
+- **`modules/affectui/`** — imported from [flohoeller/affectui](https://github.com/flohoeller/affectui) (`SKILL.md`, `INSTRUCTIONS.md`, `checklist.md`, `theming.md`, examples, `references/catalog.md`, `LICENSE`).
+- **`modules/remotion-best-practices/`** — imported from [remotion-dev/skills](https://github.com/remotion-dev/skills) (complete router and reference guides).
+- **`modules/landing-page-design/` & `modules/figma-designer/`** — imported from [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills).
+- **`modules/ui-video-showcase/`** — imported from [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) (`SKILL.md`, `references/`, `scripts/`, `templates/`, `LICENSE`). Heavy demo GIFs omitted to keep repo lean.
+- **`modules/audit-website/`** — imported from [squirrelscan/skills](https://github.com/squirrelscan/skills) (`audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan`, `LICENSE`).
+- **`references/motion.md`** — curated guide for [motiondivision/motion](https://github.com/motiondivision/motion).
+- **`references/lottie-web.md`** — curated guide for [airbnb/lottie-web](https://github.com/airbnb/lottie-web).
+- **`references/anime.md`** — curated guide for [juliangarnier/anime](https://github.com/juliangarnier/anime).
+- **`references/sources-and-licenses.md`** — full attribution table and repository size optimization notes.
+- **`scripts/validate_skill.py`** — automated check for YAML frontmatter and relative markdown links.
+- **`README.md`** — Indonesian/English documentation and installation guide.

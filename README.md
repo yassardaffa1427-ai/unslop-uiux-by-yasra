@@ -1,0 +1,84 @@
+# unslop-UIUX
+
+> **Unified UI/UX, AI-Agent UI, Motion, Video Showcase & Website Audit Skill Pack** by `yassardaffa1427-ai`.
+
+`unslop-UIUX` menggabungkan **8 repositori open-source** terbaik menjadi satu skill terpadu berkonsep *progressive disclosure* — jadi AI coding agent (Antigravity, Claude Code, Codex, Cursor, dll.) hanya memuat modul yang dibutuhkan agar hemat context dan tetap tajam.
+
+---
+
+## Isi & Sumber (8 Repositori)
+
+| # | Modul / Referensi | Sumber GitHub | Fungsi Utama |
+|---|---|---|---|
+| 1 | `modules/affectui/` | [flohoeller/affectui](https://github.com/flohoeller/affectui) | Komponen UI untuk AI agent (agent trees, tool calls, traces, handoffs, approvals), theming, catalog & checklist |
+| 2 | `modules/remotion-best-practices/` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Best practices video programatik Remotion (markup, captions, maps, interactivity, rendering) |
+| 3 | `references/motion.md` | [motiondivision/motion](https://github.com/motiondivision/motion) | Panduan Motion (`motion/react`, `motion`, `motion-v`) untuk animasi GPU 120fps, spring, layout FLIP, scroll |
+| 4 | `references/lottie-web.md` | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | Panduan Lottie Web / Bodymovin JSON (renderer SVG/Canvas/HTML, kontrol playback, cleanup, reduced motion) |
+| 5 | `references/anime.md` | [juliangarnier/anime](https://github.com/juliangarnier/anime) | Panduan Anime.js modern ESM (`animate`, `createTimeline`, `stagger`, `createScope` di React) |
+| 6 | `modules/landing-page-design/` & `modules/figma-designer/` | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | Sistem desain landing page anti-slop, conversion copywriting, visual tokens & Figma design workflow |
+| 7 | `modules/ui-video-showcase/` | [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) | Mengubah section React menjadi video produk sinematik 1080p MP4 (3D tilt, camera tour, depth of field) |
+| 8 | `modules/audit-website/` | [squirrelscan/skills](https://github.com/squirrelscan/skills) | Website QA audit loop (380+ rules): `audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan` |
+
+> **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
+
+---
+
+## Struktur Folder
+
+```text
+unslop-uiux-by-yasra/
+├── SKILL.md                          # Master router & workflow unslop-UIUX
+├── README.md                         # Dokumentasi & cara instalasi
+├── CHANGELOG.md                      # Release notes
+├── LICENSE                           # Unlicense (kredit upstream tetap tercantum)
+├── scripts/
+│   └── validate_skill.py             # Validator frontmatter & local markdown links
+├── modules/
+│   ├── affectui/                     # Skill resmi affectUI
+│   ├── audit-website/                # Koleksi skill audit website squirrelscan
+│   ├── figma-designer/               # Skill desain Figma
+│   ├── landing-page-design/          # Skill landing page anti-slop
+│   ├── remotion-best-practices/      # Router & referensi skill Remotion
+│   └── ui-video-showcase/            # Skill render video showcase React -> MP4
+└── references/
+    ├── motion.md                     # Referensi Motion (React/JS/Vue)
+    ├── lottie-web.md                 # Referensi Lottie Web
+    ├── anime.md                      # Referensi Anime.js
+    └── sources-and-licenses.md       # Atribusi lengkap & lisensi 8 sumber
+```
+
+---
+
+## Cara Install
+
+### Antigravity / `~/.agents/skills/`
+
+```bash
+git clone https://github.com/yassardaffa1427-ai/unslop-uiux-by-yasra.git ~/.agents/skills/unslop-uiux
+```
+
+Atau install khusus di dalam project (workspace):
+
+```bash
+git clone https://github.com/yassardaffa1427-ai/unslop-uiux-by-yasra.git .agents/skills/unslop-uiux
+```
+
+### Claude Code / Cursor / Codex
+
+Arahkan ke folder skills agent kamu (mis. `~/.claude/skills/unslop-uiux`), lalu agent akan otomatis membaca `SKILL.md` sebagai entry point.
+
+---
+
+## Validasi
+
+Pastikan frontmatter `SKILL.md` dan semua tautan lokal valid:
+
+```bash
+python scripts/validate_skill.py
+```
+
+---
+
+## Lisensi & Atribusi
+
+Repo wrapper ini berada di bawah [LICENSE](./LICENSE). Seluruh modul dan referensi yang disertakan tetap tunduk pada lisensi masing-masing penulis aslinya — lihat detail lengkap di [references/sources-and-licenses.md](./references/sources-and-licenses.md).
