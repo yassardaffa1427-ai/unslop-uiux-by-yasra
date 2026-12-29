@@ -6,6 +6,18 @@
 
 ---
 
+## Contoh Hasil
+
+<p align="center">
+  <img src="./assets/budgea-figma-example.jpg" alt="Contoh desain UI Budgea / Beranda di Figma hasil unslop-UIUX" width="100%" />
+</p>
+
+<p align="center">
+  <sub>Contoh desain layar aplikasi finansial <b>Budgea / Beranda</b> di Figma (hierarchy bersih, visual hero ilustratif, grafik pengeluaran & daftar transaksi rapi).</sub>
+</p>
+
+---
+
 ## Isi & Sumber (8 Repositori)
 
 | # | Modul / Referensi | Sumber GitHub | Fungsi Utama |
@@ -33,6 +45,8 @@ unslop-uiux-by-yasra/
 ├── LICENSE                           # Unlicense (kredit upstream tetap tercantum)
 ├── scripts/
 │   └── validate_skill.py             # Validator frontmatter & local markdown links
+├── assets/
+│   └── budgea-figma-example.jpg      # Contoh hasil desain UI di Figma
 ├── modules/
 │   ├── affectui/                     # Skill resmi affectUI
 │   ├── audit-website/                # Koleksi skill audit website squirrelscan
