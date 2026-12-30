@@ -47,13 +47,14 @@
 |---|---|---|---|
 | 1 | `modules/affectui/` | [flohoeller/affectui](https://github.com/flohoeller/affectui) | Komponen UI untuk AI agent (agent trees, tool calls, traces, handoffs, approvals), theming, catalog & checklist |
 | 2 | `modules/remotion-best-practices/` | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Best practices video programatik Remotion (markup, captions, maps, interactivity, rendering) |
-| 3 | `references/motion.md` | [motiondivision/motion](https://github.com/motiondivision/motion) | Panduan Motion (`motion/react`, `motion`, `motion-v`) untuk animasi GPU 120fps, spring, layout FLIP, scroll |
-| 4 | `references/lottie-web.md` | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | Panduan Lottie Web / Bodymovin JSON (renderer SVG/Canvas/HTML, kontrol playback, cleanup, reduced motion) |
-| 5 | `references/anime.md` | [juliangarnier/anime](https://github.com/juliangarnier/anime) | Panduan Anime.js modern ESM (`animate`, `createTimeline`, `stagger`, `createScope` di React) |
+| 3 | `modules/figma-motion/references/motion.md` | [motiondivision/motion](https://github.com/motiondivision/motion) | Panduan Motion (`motion/react`, `motion`, `motion-v`) tergabung di `figma-motion` |
+| 4 | `modules/figma-motion/references/lottie-web.md` | [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | Panduan Lottie Web / Bodymovin JSON tergabung di `figma-motion` |
+| 5 | `modules/figma-motion/references/anime.md` | [juliangarnier/anime](https://github.com/juliangarnier/anime) | Panduan Anime.js modern ESM tergabung di `figma-motion` |
 | 6 | `modules/landing-page-design/` & `modules/figma-designer/` | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | Sistem desain landing page anti-slop, conversion copywriting, visual tokens & Figma design workflow |
 | 7 | `modules/ui-video-showcase/` | [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) | Mengubah section React menjadi video produk sinematik 1080p MP4 (3D tilt, camera tour, depth of field) |
 | 8 | `modules/audit-website/` | [squirrelscan/skills](https://github.com/squirrelscan/skills) | Website QA audit loop (380+ rules): `audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan` |
 | 9 | `modules/soft-polished-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Polished UI & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
+| 10 | `modules/figma-motion/` | Unified by `yassardaffa1427-ai` | Modul animasi terpadu: aturan **Figma Motion Timeline** (keyframes, duration, easing, `TextStagger`, anti-premature-MP4) + referensi Motion, Lottie Web & Anime.js |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -76,14 +77,12 @@ unslop-uiux-by-yasra/
 │   ├── affectui/                     # Skill resmi affectUI
 │   ├── audit-website/                # Koleksi skill audit website squirrelscan
 │   ├── figma-designer/               # Skill desain Figma
+│   ├── figma-motion/                 # Skill animasi terpadu (Figma Motion Timeline + Motion, Lottie, Anime.js)
 │   ├── landing-page-design/          # Skill landing page anti-slop
 │   ├── remotion-best-practices/      # Router & referensi skill Remotion
 │   ├── soft-polished-ui/             # Aturan UI Soft Polished UI & Clean SaaS
 │   └── ui-video-showcase/            # Skill render video showcase React -> MP4
 └── references/
-    ├── motion.md                     # Referensi Motion (React/JS/Vue)
-    ├── lottie-web.md                 # Referensi Lottie Web
-    ├── anime.md                      # Referensi Anime.js
     └── sources-and-licenses.md       # Atribusi lengkap & lisensi 8 sumber
 ```
 

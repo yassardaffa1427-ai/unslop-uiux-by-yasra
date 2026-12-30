@@ -22,9 +22,7 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 | **Landing pages, marketing sites, copy & strict visual tokens** | [landing-page-design](./modules/landing-page-design/SKILL.md) | `elayadesign/ai-design-skills` |
 | **Figma design systems, variables, auto layout & components** | [figma-designer](./modules/figma-designer/SKILL.md) | `elayadesign/ai-design-skills` |
 | **AI agent UI (runs, tool calls, traces, handoffs, approvals)** | [affectui](./modules/affectui/SKILL.md) | `flohoeller/affectui` |
-| **React / JS / Vue UI animations, springs, layout FLIP, scroll** | [motion.md](./references/motion.md) | `motiondivision/motion` |
-| **After Effects / Bodymovin JSON vector animations** | [lottie-web.md](./references/lottie-web.md) | `airbnb/lottie-web` |
-| **Orchestrated timelines, staggers, SVG/Canvas/WebGL motion** | [anime.md](./references/anime.md) | `juliangarnier/anime` |
+| **Figma Motion Timeline, keyframes, easing + Motion, Lottie Web & Anime.js** | [figma-motion](./modules/figma-motion/SKILL.md) | Unified (`motiondivision/motion`, `airbnb/lottie-web`, `juliangarnier/anime` + Figma Motion rules) |
 | **Cinematic 1080p MP4 showcase of a React section (3D tilt, DoF)** | [ui-video-showcase](./modules/ui-video-showcase/SKILL.md) | `firmanjp/ui-video-showcase` |
 | **Programmatic videos, compositions, captions, maps & Remotion** | [remotion-best-practices](./modules/remotion-best-practices/SKILL.md) | `remotion-dev/skills` |
 | **Full website audit & iterative fix loop (380+ rules)** | [audit-website](./modules/audit-website/audit-website/SKILL.md) | `squirrelscan/skills` |
@@ -44,11 +42,13 @@ When a user asks to build, redesign, polish, showcase, or audit a product UI, fo
    - For Figma work: load [figma-designer](./modules/figma-designer/SKILL.md).
 2. **AI Agent UI & Specialized Components**
    - If the UI surfaces agent runs, tool calls, traces, approvals, context, or AI chat: load [affectui](./modules/affectui/SKILL.md) and its [checklist](./modules/affectui/checklist.md) and [theming](./modules/affectui/theming.md).
-3. **Motion & Micro-Interactions**
-   - Pick the right engine for the job:
-     - React UI states, drawers, tabs, layout FLIP, scroll-linked motion → [motion.md](./references/motion.md)
-     - After Effects / Bodymovin JSON illustrations & icons → [lottie-web.md](./references/lottie-web.md)
-     - Lightweight JS timelines, staggers, SVG/Canvas/WebGL → [anime.md](./references/anime.md)
+3. **Motion & Micro-Interactions (`figma-motion`)**
+   - Load [figma-motion](./modules/figma-motion/SKILL.md) for **all** animation work.
+   - **When animating inside Figma:** author **Figma Motion Timeline** keyframes, `animationStyles`, `TextStagger`, and `timelines` on descendant nodes FIRST — **do NOT jump straight to MP4/GIF export.** If Figma MCP is unavailable, output a copy-ready Motion Timeline Spec Table instead of silently exporting video.
+   - **When implementing animations in web code**, pick the reference inside `modules/figma-motion/references/`:
+     - React UI states, drawers, tabs, layout FLIP, scroll-linked motion → [motion.md](./modules/figma-motion/references/motion.md)
+     - After Effects / Bodymovin JSON illustrations & icons → [lottie-web.md](./modules/figma-motion/references/lottie-web.md)
+     - Lightweight JS timelines, staggers, SVG/Canvas/WebGL → [anime.md](./modules/figma-motion/references/anime.md)
    - Always animate compositor properties (`transform`, `opacity`, `clip-path`), respect `prefers-reduced-motion`, and clean up instances/scopes on unmount.
 4. **Product Video & Showcase (When Requested)**
    - Film an existing React section in 3D with camera tour & MP4 export → [ui-video-showcase](./modules/ui-video-showcase/SKILL.md)

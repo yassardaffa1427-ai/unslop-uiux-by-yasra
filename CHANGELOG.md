@@ -2,6 +2,16 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.2.0] - 2026-12-30
+
+### Added
+- **`modules/figma-motion/SKILL.md`** — unified animation skill combining:
+  - New **Figma Motion Timeline rules** (manual keyframes, `animationStyles`, `TextStagger`, `timelines` in seconds, public transform fields & easing enums, anti-premature-MP4 rule, runtime gating, and no-MCP Timeline Spec fallback).
+  - Consolidated references moved under `modules/figma-motion/references/`: `motion.md`, `lottie-web.md`, and `anime.md`.
+
+### Changed
+- Updated root `SKILL.md` router, `README.md`, and `references/sources-and-licenses.md` to route all animation work through `modules/figma-motion/`.
+
 ## [v1.1.0] - 2026-12-30
 
 ### Added
