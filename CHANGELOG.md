@@ -2,6 +2,15 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.3.0] - 2027-01-01
+
+### Added
+- **`modules/isometric-3d-icon/SKILL.md`** — high-detail stylized isometric 3D icon & miniature diorama skill for general UI/UX web assets and Spline 3D authoring:
+  - Strict orthographic isometric camera lock (`X: -35.264°`, `Y: 45°`, `Z: 0°`).
+  - Cutaway plinth base, 3-tier detail hierarchy (Macro/Meso/Micro), matte-clay + translucent water shader recipes, and upper-left soft studio lighting.
+  - Spline 3D setup, scene hierarchy, material layering, subtle interactive states, web export specs, and angle-locked prompt template.
+- Added 6 style reference images under `assets/isometric-3d-icon/` and wired the module into root `SKILL.md` and `README.md`.
+
 ## [v1.2.2] - 2026-12-31
 
 ### Added

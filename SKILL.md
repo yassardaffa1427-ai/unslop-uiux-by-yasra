@@ -23,6 +23,7 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 | **Figma design systems, variables, auto layout & components** | [figma-designer](./modules/figma-designer/SKILL.md) | `elayadesign/ai-design-skills` |
 | **AI agent UI (runs, tool calls, traces, handoffs, approvals)** | [affectui](./modules/affectui/SKILL.md) | `flohoeller/affectui` |
 | **Icons (Coolicons 24×24, 2px stroke, 5 variants, Round/Regular/Sharp)** | [icon-system](./modules/icon-system/SKILL.md) | Inspired by `krystonschwarze/coolicons` (MIT) |
+| **Isometric 3D icons & dioramas (locked angle, Spline 3D & web assets)** | [isometric-3d-icon](./modules/isometric-3d-icon/SKILL.md) | Curated by `yassardaffa1427-ai` |
 | **Figma Motion Timeline, keyframes, easing + Motion, Lottie Web & Anime.js** | [figma-motion](./modules/figma-motion/SKILL.md) | Unified (`motiondivision/motion`, `airbnb/lottie-web`, `juliangarnier/anime` + Figma Motion rules) |
 | **Cinematic 1080p MP4 showcase of a React section (3D tilt, DoF)** | [ui-video-showcase](./modules/ui-video-showcase/SKILL.md) | `firmanjp/ui-video-showcase` |
 | **Programmatic videos, compositions, captions, maps & Remotion** | [remotion-best-practices](./modules/remotion-best-practices/SKILL.md) | `remotion-dev/skills` |
@@ -41,6 +42,7 @@ When a user asks to build, redesign, polish, showcase, or audit a product UI, fo
    - For web pages/landing pages: load [landing-page-design](./modules/landing-page-design/SKILL.md) before writing copy, choosing sections, typography, spacing, radius, colors, or icons.
    - For the signature **Soft Polished UI & Clean SaaS** aesthetic (pastel radial visual stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, mobile onboarding): load [soft-polished-ui](./modules/soft-polished-ui/SKILL.md).
    - For consistent, polished icons (`24×24` grid, `2px` stroke, 5 variants: `Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`, default `Round`): load [icon-system](./modules/icon-system/SKILL.md).
+   - For high-detail **isometric 3D icons / miniature dioramas** (strict orthographic angle lock, Spline 3D authoring, image-gen prompts, web export): load [isometric-3d-icon](./modules/isometric-3d-icon/SKILL.md).
    - For Figma work: load [figma-designer](./modules/figma-designer/SKILL.md).
 2. **AI Agent UI & Specialized Components**
    - If the UI surfaces agent runs, tool calls, traces, approvals, context, or AI chat: load [affectui](./modules/affectui/SKILL.md) and its [checklist](./modules/affectui/checklist.md) and [theming](./modules/affectui/theming.md).
