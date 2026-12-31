@@ -56,7 +56,6 @@
 | 9 | `modules/soft-polished-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Polished UI & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
 | 10 | `modules/figma-motion/` | Unified by `yassardaffa1427-ai` | Modul animasi terpadu: aturan **Figma Motion Timeline** (keyframes, duration, easing, `TextStagger`, anti-premature-MP4) + referensi Motion, Lottie Web & Anime.js |
 | 11 | `modules/icon-system/` | Inspired by [krystonschwarze/coolicons](https://github.com/krystonschwarze/coolicons) (MIT) | Aturan sistem icon: grid `24×24`, stroke `2px`, 5 varian (`Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`), profil `Round`/`Regular`/`Sharp`, & script audit icon Figma |
-| 12 | `modules/isometric-3d-icon/` | Curated by `yassardaffa1427-ai` | Aturan **3D Icon Isometric & Diorama** (angle lock `Orthographic -35.264° / 45°`, panduan Spline 3D, material matte-clay + water, prompt template & export web) |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -74,7 +73,6 @@ unslop-uiux-by-yasra/
 │   └── validate_skill.py             # Validator frontmatter & local markdown links
 ├── assets/
 │   ├── budgea-figma-example.jpg      # Contoh hasil desain UI di Figma
-│   ├── isometric-3d-icon/            # 6 referensi visual 3D isometric diorama
 │   └── soft-polished-ui/             # Contoh hasil modul soft-polished-ui
 ├── modules/
 │   ├── affectui/                     # Skill resmi affectUI
@@ -82,7 +80,6 @@ unslop-uiux-by-yasra/
 │   ├── figma-designer/               # Skill desain Figma
 │   ├── figma-motion/                 # Skill animasi terpadu (Figma Motion Timeline + Motion, Lottie, Anime.js)
 │   ├── icon-system/                  # Sistem icon (Coolicons 24×24, 2px stroke, 5 varian)
-│   ├── isometric-3d-icon/            # Sistem 3D icon isometric & Spline 3D
 │   ├── landing-page-design/          # Skill landing page anti-slop
 │   ├── remotion-best-practices/      # Router & referensi skill Remotion
 │   ├── soft-polished-ui/             # Aturan UI Soft Polished UI & Clean SaaS
