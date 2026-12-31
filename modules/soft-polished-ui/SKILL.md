@@ -107,8 +107,13 @@ Use concentric border radii (`outer radius = inner radius + padding`):
 | Mini-UI Floating Card / Tile | `12px–14px` | `10px–14px` |
 | Icon Badge / Square Button | `10px–12px` | `32px–40px` square |
 | Buttons, Chips, Eyebrows, Search, Nav | `9999px` (pill) | height `36px–44px`, px `16px–22px` |
-| Grid Gaps | — | `16px–20px` between bento cards; `12px` between nested sub-cards |
+| Grid Gaps | — | `16px–24px` between bento cards; `8px–12px` between nested sub-cards (always multiples of `4 / 6 / 8`) |
 | Section Breathing Room | — | `64px–96px` vertical padding |
+
+### Auto Layout & Gap Audit (`4 / 6 / 8` Rhythm)
+- **Zero unnecessary `ABSOLUTE`:** Cards, navbars, headers, sidebars, KPI rows, and dashboard grids in Figma must use **nested Auto Layout (`layoutPositioning: 'AUTO'`)**, never raw `x`/`y` absolute positioning. Reserve `ABSOLUTE` strictly for true overlays (corner badges, close buttons, decorative glows/peeking mockups inside clipped visual stages).
+- **Gap & padding audit:** Snap every `itemSpacing` and padding to **`0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64`** (`6` only for tight micro-gaps like icon+badge/label). Never leave awkward values like `5, 7, 9, 10, 11, 13, 14, 15, 17, 19`.
+- Run the Auto Layout & Gap Audit script in [figma-designer](../figma-designer/SKILL.md#auto-layout--gap-audit-zero-absolute-rule) after generating any Figma frame.
 
 ---
 
@@ -171,6 +176,7 @@ Use concentric border radii (`outer radius = inner radius + padding`):
 - Use **real, legible micro-UI vignettes** inside bento card stages (dates, pill states, icon nodes, real-looking numbers).
 - Keep card titles **short (2–5 words)** and descriptions **concise (max 2 lines)** so bento rows align visually.
 - Use **`tabular-nums`** on all numbers and align currencies/deltas cleanly.
+- Run an **Auto Layout & `4 / 6 / 8` Gap Audit** on every generated Figma frame (no unnecessary `ABSOLUTE` on cards, navbars, headers, or dashboards).
 - Maintain WCAG AA contrast (`>= 4.5:1`) for all body and label text (even muted gray on pastel stages).
 - Support `prefers-reduced-motion` and keep hover/press transitions subtle (`150–250ms`, slight lift `-2px` or scale `0.98`).
 

@@ -63,6 +63,7 @@ When a user asks to build, redesign, polish, showcase, or audit a product UI, fo
 - **Purposeful motion:** every animation explains state change, spatial relationship, or focus — never bounce everything on load.
 - **Real accessibility:** semantic HTML, focus states, keyboard support, sufficient contrast, and `prefers-reduced-motion`.
 - **Measure & verify:** run typecheck/build and audit live behavior with `audit-website` before declaring UI work done.
+- **Figma Auto Layout & `4 / 6 / 8` Gap Audit:** when generating Figma UI (cards, navbars, headers, dashboards), never leave structural children on `ABSOLUTE` positioning — use nested Auto Layout, restrict `ABSOLUTE` to true overlays/decorations, and audit every gap/padding to clean multiples of `4 / 6 / 8` (`0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64`). See [figma-designer](./modules/figma-designer/SKILL.md#auto-layout--gap-audit-zero-absolute-rule).
 - **Respect attribution:** see [sources-and-licenses.md](./references/sources-and-licenses.md) for all upstream credits and licenses.
 
 ## Validation

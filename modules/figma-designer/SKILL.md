@@ -64,6 +64,66 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 - When a design value falls between tokens, snap it to the nearest token and bind it.
 - Main buttons use 8 vertical padding (`spacing/75`) and 12 horizontal (`spacing/100`).
 
+## Auto Layout & Gap Audit (Zero-Absolute Rule)
+
+Generated Figma UI **must never leave structural layout elements floating with `ABSOLUTE` positioning** (cards, navbars, headers, sidebars, dashboard rows, KPI widgets, tables, form groups, button groups, footers).
+
+### 1. Auto Layout First (Ban Unnecessary `ABSOLUTE`)
+- Every container with 2+ structural children **must** use `layoutMode: 'HORIZONTAL' | 'VERTICAL'` (or `'GRID'` where supported) with `layoutPositioning: 'AUTO'` on all normal children.
+- Use `primaryAxisAlignItems: 'SPACE_BETWEEN'` or `layoutGrow = 1` instead of hand-calculating `x`/`y` offsets on headers, navbars, and card rows.
+- **`ABSOLUTE` is allowed ONLY for true visual overlays:**
+  - Floating notification badge dot / counter pinned to an icon corner
+  - Close (`×`) button on a dismissible overlay or floating pill tag
+  - Decorative background glow/mesh, subtle illustration layer, or peeking mockup strictly inside a clipped (`clipsContent = true`) visual stage
+  - Modal/sheet backdrop or sticky cursor annotation
+- If any structural child inside a Card, Navbar, Header, Sidebar, or Dashboard uses `ABSOLUTE`, **convert it back into nested Auto Layout frames before finishing.**
+
+### 2. Gap & Padding Audit (Multiples of `4 / 6 / 8`)
+Every `itemSpacing` (gap), `counterAxisSpacing`, and frame padding (`paddingTop/Right/Bottom/Left`) must snap strictly to the **`4 / 6 / 8` rhythm**:
+
+- **Allowed gap/padding values:** `0`, **`4`**, **`6`** *(micro-gap only: icon+label, badge, compact chip)*, **`8`**, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80`, `96`.
+- **Forbidden awkward values:** `1`, `2` *(except 1px divider line height)*, `3`, `5`, `7`, `9`, `10`, `11`, `13`, `14`, `15`, `17`, `18`, `19`, `21`, `22`, `23`, etc. Snap them to the nearest `4 / 6 / 8` step!
+- **Mapping quick guide:**
+  - Tight icon ↔ label / badge dot / chip internal: `4` or `6`
+  - Related items in a row / compact card elements: `8` or `12`
+  - Card internal sections / form fields / grid gutters: `16`, `20`, or `24`
+  - Between dashboard sections / major blocks: `24`, `32`, or `48`
+
+### 3. Mandatory Post-Generation Audit Script (`use_figma`)
+After generating or updating any screen/card/navbar/dashboard, run this read-only audit pass and fix every reported issue before reporting done:
+
+```js
+const ALLOWED_GAPS = new Set([0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96]);
+const root = figma.currentPage; // or target screen frame
+const issues = [];
+
+for (const node of root.findAll(n => 'layoutMode' in n)) {
+  if (node.layoutMode === 'NONE' && node.children.length > 1) {
+    issues.push({ type: 'NO_AUTOLAYOUT', name: node.name, id: node.id, children: node.children.length });
+  }
+  if (node.layoutMode !== 'NONE') {
+    for (const c of node.children) {
+      if ('layoutPositioning' in c && c.layoutPositioning === 'ABSOLUTE') {
+        issues.push({ type: 'ABSOLUTE_CHILD', parent: node.name, name: c.name, id: c.id });
+      }
+    }
+    const vals = {
+      itemSpacing: node.itemSpacing,
+      pT: node.paddingTop, pR: node.paddingRight,
+      pB: node.paddingBottom, pL: node.paddingLeft,
+    };
+    for (const [k, v] of Object.entries(vals)) {
+      if (typeof v === 'number' && !ALLOWED_GAPS.has(Math.round(v))) {
+        issues.push({ type: 'BAD_GAP', name: node.name, id: node.id, field: k, value: v });
+      }
+    }
+  }
+}
+return { issueCount: issues.length, issues };
+```
+
+> Review every `ABSOLUTE_CHILD`: keep only true decorative/overlay exceptions; refactor all structural cards, navbars, headers, and dashboard items to `AUTO` inside nested Auto Layout. Snap every `BAD_GAP` to the nearest `4 / 6 / 8` multiple.
+
 ## Corner radius
 
 - Use Tailwind radius values only (0, 2, 4, 6, 8, 12, 16, 24, full), as `radius/*` variables with the `CORNER_RADIUS` scope. Bind each corner (`topLeftRadius`…).

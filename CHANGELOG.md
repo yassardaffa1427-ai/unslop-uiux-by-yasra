@@ -2,6 +2,13 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.2.1] - 2026-12-31
+
+### Added
+- **Auto Layout & `4 / 6 / 8` Gap Audit rule** in `modules/figma-designer/SKILL.md` (with copy-ready `use_figma` audit script), `modules/soft-polished-ui/SKILL.md`, and root `SKILL.md` guardrails.
+  - Bans unnecessary `ABSOLUTE` positioning on structural Figma elements (cards, navbars, headers, sidebars, dashboard grids) and defines explicit overlay exceptions.
+  - Enforces clean `4 / 6 / 8` spacing/gap rhythm (`0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96`).
+
 ## [v1.2.0] - 2026-12-30
 
 ### Added
