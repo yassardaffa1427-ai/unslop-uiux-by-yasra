@@ -2,6 +2,12 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.2.2] - 2026-12-31
+
+### Added
+- **`modules/icon-system/SKILL.md`** — Coolicons-inspired icon system rules (`24×24` grid, `2px` stroke, 5 variants: `Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`, 3 corner profiles defaulting to `Round` `4px`, Figma component & override rules, code integration, and `use_figma` icon size audit script).
+- Updated root `SKILL.md`, `README.md`, and `references/sources-and-licenses.md`.
+
 ## [v1.2.1] - 2026-12-31
 
 ### Added

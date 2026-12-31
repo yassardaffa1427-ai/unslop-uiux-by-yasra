@@ -12,6 +12,7 @@
 | 6 | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | MIT | `modules/landing-page-design/`, `modules/figma-designer/` | Conversion-focused landing page system, anti-slop visual tokens, Figma design workflow |
 | 7 | [firmanjp/ui-video-showcase](https://github.com/firmanjp/ui-video-showcase) | MIT | `modules/ui-video-showcase/` (`SKILL.md`, `references/`, `scripts/`, `templates/`, `LICENSE`) | Turn real React sections into 1080p cinematic product videos with 3D tilt, DoF, and MP4 export |
 | 8 | [squirrelscan/skills](https://github.com/squirrelscan/skills) | MIT | `modules/audit-website/` (`audit-website`, `accessibility-audit`, `performance-audit`, `seo-audit`, `broken-link-checker`, `launch-checklist`, `structured-data-audit`, `agent-experience-audit`, `security-headers`, `squirrelscan`, `LICENSE`) | Website QA audit loop (360–380+ rules), a11y, performance, SEO, links, security headers, launch checklist |
+| 9 | [krystonschwarze/coolicons](https://github.com/krystonschwarze/coolicons) | MIT | `modules/icon-system/SKILL.md` | Curated icon system rules (24×24 grid, 2px stroke, 5 variants, Round/Regular/Sharp corners, Figma audit) |
 
 ## Notes on Repo Size Optimization
 
