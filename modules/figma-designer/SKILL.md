@@ -11,6 +11,12 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 - For full screens and pages, also load `figma-generate-design`. For component libraries and tokens, also load `figma-generate-library`.
 - Exact token names and values are in [Token reference](#token-reference) at the end of this file. Read it before you create or bind any variable or text style.
 
+## Mandatory dependencies and completion
+
+Follow the [root automatic routing and completion gate](../../SKILL.md#automatic-module-routing-mandatory) even when this module is invoked directly. Load [icon-system](../icon-system/SKILL.md) before touching any icon-bearing UI, including existing screens and components. Load the other applicable modules before editing their surfaces. Do not wait for the user to mention Auto Layout, components, variants or tokens.
+
+For Figma-only tasks, the checks below are design-level checks. Do not claim implemented keyboard/screen-reader behavior without runtime evidence. For an existing file, audit and repair the affected scope while preserving approved layouts, content, interactions and brand; report unrelated defects separately.
+
 ## Workflow
 
 1. **Check the file first.** List local variable collections and text styles, and search the file's libraries (`search_design_system`) for variables, styles and components. Reuse what exists before creating anything.
@@ -59,7 +65,7 @@ These are the designer's own rules for working in Figma. They sit on top of the 
 
 ## Spacing
 
-- Use only the `spacing/*` number variables: 0, 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96. Nothing in between.
+- Use bound `spacing/*` number variables for the approved 4 / 6 / 8 rhythm: 0, 4, 6 (micro-gap only), 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. Reuse existing equivalent variables; create a missing 6 or 20 token where needed. The legacy 2 token is retained for existing non-layout uses, not structural padding or gap.
 - Bind `paddingTop/Right/Bottom/Left` and `itemSpacing` to them with `setBoundVariable`. Give spacing variables the `GAP` scope, which covers both padding and gap.
 - When a design value falls between tokens, snap it to the nearest token and bind it.
 - Main buttons use 8 vertical padding (`spacing/75`) and 12 horizontal (`spacing/100`).
@@ -108,12 +114,13 @@ for (const node of root.findAll(n => 'layoutMode' in n)) {
       }
     }
     const vals = {
+      counterAxisSpacing: node.counterAxisSpacing,
       itemSpacing: node.itemSpacing,
       pT: node.paddingTop, pR: node.paddingRight,
       pB: node.paddingBottom, pL: node.paddingLeft,
     };
     for (const [k, v] of Object.entries(vals)) {
-      if (typeof v === 'number' && !ALLOWED_GAPS.has(Math.round(v))) {
+      if (typeof v === 'number' && !ALLOWED_GAPS.has(v)) {
         issues.push({ type: 'BAD_GAP', name: node.name, id: node.id, field: k, value: v });
       }
     }
@@ -122,7 +129,7 @@ for (const node of root.findAll(n => 'layoutMode' in n)) {
 return { issueCount: issues.length, issues };
 ```
 
-> Review every `ABSOLUTE_CHILD`: keep only true decorative/overlay exceptions; refactor all structural cards, navbars, headers, and dashboard items to `AUTO` inside nested Auto Layout. Snap every `BAD_GAP` to the nearest `4 / 6 / 8` multiple.
+> Review every 6px gap against its actual micro-gap role, regardless of the layer name. Review every `ABSOLUTE_CHILD`: keep only true decorative/overlay exceptions; refactor all structural cards, navbars, headers, and dashboard items to `AUTO` inside nested Auto Layout. Snap every `BAD_GAP` to the nearest `4 / 6 / 8` multiple.
 
 ## Corner radius
 
@@ -182,7 +189,7 @@ The names and structure are fixed. The hex values follow the user's brand. Full 
 
 ## Icons
 
-- Use Phosphor, Solar or Iconamoon. Never Material Icons or Material Symbols.
+- Use the [icon-system](../icon-system/SKILL.md) as the icon authority, preserving the project's approved family. Phosphor, Solar or Iconamoon are fallback families where compatible; never mix families within a view.
 - Use one stroke weight across the whole file.
 - Import icons as SVG (`createNodeFromSvg`) and recolor them with a bound `Icon/*` token. Never redraw an icon from primitives.
 
@@ -195,7 +202,9 @@ The names and structure are fixed. The hex values follow the user's brand. Full 
   - `State` = Default | Hover | Pressed | Focus | Disabled
 
   Bind fills to `Action/*` (for example `Action/Primary`, `Action/Primary-Hover`, `Action/Primary-Click`, `Action/Primary-Disabled`), borders to `Border/*` and labels to `Text/*`. Focus adds a visible ring (2px outside stroke at 3:1 or better), not just a color change.
-- **Data views** get **Loading** (a skeleton shaped like the real layout), **Empty** (a composed getting-started view) and **Error** states.
+- **Data views** get **Default/Populated**, **Loading** (a skeleton shaped like the real layout), **Empty** (a composed getting-started view) and **Error** states. Non-data cards need only meaningful states; document why a state is not applicable.
+- **Icon-bearing controls** expose native instance-swap properties for each independently editable icon slot (leading, trailing or icon-only), and a Boolean property for optional visibility. Verify the actual nested icon after changing the property. Expose text/value properties and preserve overrides when replacing existing controls.
+- **State coverage:** inspect each affected component set and compare actual combinations with the required matrix. Use semantic state tokens and visible focus rings. For touch-only screens, hover may be marked not applicable at screen level; retain it in shared cross-platform libraries. Reuse existing states and variants before creating new sets.
 
 ## Motion (prototype only)
 
@@ -234,8 +243,10 @@ When the task is a landing page, also follow the user's `landing-page-design` sk
 - [ ] Contrast passes 4.5:1 for body and 3:1 for large text and UI parts
 - [ ] No background gradients, no single-side borders, no italics
 - [ ] Hero heading and subheading capped at 680, the hero heading has no periods, and there are no eyebrow tags unless asked for or shown in an uploaded inspiration image
-- [ ] Interactive components have all state variants, and buttons have all 5 types × 5 states
-- [ ] Icons from Phosphor, Solar or Iconamoon at one stroke weight
+- [ ] Interactive components have all applicable state variants, and shared button libraries have all 5 types × 5 states
+- [ ] Actual icon swap, text/value properties, token bindings and existing prototype links tested in affected instances
+- [ ] Ran structural Auto Layout / gap audit after changes; all in-scope issues fixed or explicitly documented as blocked
+- [ ] Icons comply with the loaded icon-system module and the approved product family
 - [ ] No placeholder copy, no layer named `Frame` or `Group`
 
 ## Token reference
@@ -251,9 +262,11 @@ Collection `spacing`, one mode, `FLOAT`, scope `GAP`.
 | spacing/0 | 0 |
 | spacing/25 | 2 |
 | spacing/50 | 4 |
+| spacing/60 | 6 |
 | spacing/75 | 8 |
 | spacing/100 | 12 |
 | spacing/200 | 16 |
+| spacing/250 | 20 |
 | spacing/300 | 24 |
 | spacing/400 | 32 |
 | spacing/500 | 40 |
