@@ -18,6 +18,7 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 
 | Task / Phase | Load This File | Source |
 |---|---|---|
+| **Design-to-Code (strict 1:1 slicing from Figma / Penpot / Framer / Sketch)** | [design-to-code](./modules/design-to-code/SKILL.md) | Curated by `yassardaffa1427-ai` |
 | **Code-to-Design (read codebase first → design + optional micro-animations)** | [code-to-design](./modules/code-to-design/SKILL.md) | Curated by `yassardaffa1427-ai` |
 | **Soft polished UI, clean SaaS grids, KPI/funnel cards & mobile onboarding** | [soft-polished-ui](./modules/soft-polished-ui/SKILL.md) | Curated by `yassardaffa1427-ai` |
 | **Landing pages, marketing sites, copy & strict visual tokens** | [landing-page-design](./modules/landing-page-design/SKILL.md) | `elayadesign/ai-design-skills` |
@@ -38,8 +39,9 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 
 When a user asks to build, redesign, polish, showcase, or audit a product UI, follow this sequence (skip steps not relevant to the request):
 
-1. **Codebase Context & Strategy (Anti-Slop Foundation)**
-   - **When working from an existing project/codebase:** load [code-to-design](./modules/code-to-design/SKILL.md) FIRST to inspect routes, components, props, tokens, real data shapes, and edge states (`Loading`, `Empty`, `Error`, `Populated`) before designing — and optionally attach purposeful interactive micro-animations when requested.
+1. **Context & Strategy (Anti-Slop Foundation)**
+   - **When slicing an existing design (Figma / Penpot / Framer / Sketch / screenshot → code):** load [design-to-code](./modules/design-to-code/SKILL.md) FIRST for strict 1:1 fidelity and **zero unrequested additions**.
+   - **When working from an existing project/codebase (code → design):** load [code-to-design](./modules/code-to-design/SKILL.md) FIRST to inspect routes, components, props, tokens, real data shapes, and edge states (`Loading`, `Empty`, `Error`, `Populated`) before designing — and optionally attach native interactive micro-animations when requested.
    - For web pages/landing pages: load [landing-page-design](./modules/landing-page-design/SKILL.md) before writing copy, choosing sections, typography, spacing, radius, colors, or icons.
    - For the signature **Soft Polished UI & Clean SaaS** aesthetic (pastel radial visual stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, mobile onboarding): load [soft-polished-ui](./modules/soft-polished-ui/SKILL.md).
    - For consistent, polished icons (`24×24` grid, `2px` stroke, 5 variants: `Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`, default `Round`): load [icon-system](./modules/icon-system/SKILL.md).

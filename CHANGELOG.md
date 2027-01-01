@@ -2,6 +2,15 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.4.0] - 2027-01-01
+
+### Added
+- **`modules/design-to-code/SKILL.md`** — strict **1:1 Design-to-Code slicing** workflow for Figma and Figma alternatives (Penpot, Framer, Sketch, Lunacy, or exported specs/screenshots):
+  - Extracts exact layout, Auto Layout, spacing, radii, typography, colors, icons, assets, verbatim copy, and states before coding.
+  - **Zero Unrequested Additions** hard ban list (prevents AI from adding extra badges, sections, gradients, glows, rewritten copy, or unsolicited animations/libraries).
+  - Clean native Auto Layout → Flex/Grid mapping and visual parity verification checklist.
+- Updated root `SKILL.md` router/workflow and `README.md`.
+
 ## [v1.3.1] - 2027-01-01
 
 ### Added
