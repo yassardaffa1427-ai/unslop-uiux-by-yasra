@@ -1,6 +1,6 @@
 # Contributors
 
 - [Yassar Daffa](https://github.com/yassardaffa1427-ai) — creator, maintainer, and curator.
-- [ChatGPT (OpenAI)](https://chatgpt.com/) — AI-assisted contributor to the Motion Reverse Engineering module, integration guidance, documentation, and validation (v1.5.0).
+- [ChatGPT (OpenAI)](https://chatgpt.com/) — AI-assisted contributor to the Motion Reverse Engineering module, integration guidance, documentation, and validation (v1.5.0). GitHub attribution: [ChatGPT Codex Connector](https://github.com/apps/chatgpt-codex-connector).
 
 See [sources and licenses](./references/sources-and-licenses.md) for attribution to the upstream projects.
