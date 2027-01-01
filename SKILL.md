@@ -9,11 +9,50 @@ description: >-
   whenever designing, building, polishing, animating, filming/showcasing, or auditing
   web UI, landing pages, Figma files, AI agent interfaces, or product demo videos.
   Also use for reference website cloning, rebuilding, motion analysis and independent implementation in an existing project.
+  Automatically route to applicable modules and validate the resulting artifact before completion.
 ---
 
 # unslop-UIUX
 
-A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX, motion, video, and website QA sources** into one workflow. Load only the module or reference you need for the current step so context stays lean and sharp.
+A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX, motion, video, and website QA sources** into one workflow. Load every applicable module and required reference for the current step, while leaving unrelated modules unloaded.
+
+## Automatic Module Routing (Mandatory)
+
+A short product prompt is sufficient. The user specifies the goal, scope, platform, reference and preferences; this skill supplies the design workflow and quality requirements. Never require the user to repeat a default such as Auto Layout, icon consistency, component properties, state variants or token binding.
+
+### Preflight — read before acting
+
+1. Read this root file and inspect the existing design/project (screens, components, tokens, flows, available tools and user constraints).
+2. Select **all** applicable modules using the router below and the triggers in this table. Open each selected module's actual `SKILL.md` and its required references **before** making any decision or edit governed by it. Reading the router, the module name or a previous task summary is insufficient.
+3. Build an internal checklist from the actual module requirements. Record each module as `Loaded`, `Not applicable` (with reason), or `Blocked` (with reason). Re-evaluate routing whenever a new surface, state, icon, animation or platform appears. For directly invoked modules, follow their dependencies as well.
+4. Preserve existing project identity, approved visual direction, content and prototype behavior. User constraints take precedence. Where the modules overlap, the more specific module governs its domain; use `icon-system` for icon geometry and roles, `figma-designer` for Figma structure and token binding, and `soft-polished-ui` for the requested aesthetic. Exact design-to-code work preserves the approved source and reports pre-existing deviations rather than silently restyling it. Ask only for genuinely missing product decisions or required permissions.
+
+| Detected work or feature | Automatically read |
+|---|---|
+| Create, edit, review or componentize anything in Figma | `figma-designer`, plus the applicable Figma tool guidance |
+| Icons in a UI (including existing icons, navigation, input fields, icon buttons and chips) | `icon-system`; when in Figma also `figma-designer` |
+| Clean/soft-polished SaaS, dashboard cards, KPI widgets, mobile onboarding or an existing project using that style | `soft-polished-ui` |
+| Landing or marketing website | `landing-page-design` |
+| AI chat, composer, agent runs, traces or approvals | `affectui` plus its checklist and theming references, using the target platform's native design workflow |
+| Design to implementation, or code to design | `design-to-code` or `code-to-design` respectively, before implementation |
+| Reference motion analysis / adaptation | `motion-reverse-engineering` before `figma-motion` |
+| Any authored animation or micro-interaction | `figma-motion` and the relevant platform reference |
+| Product video requested | `ui-video-showcase` or `remotion-best-practices` depending on format |
+| Website implementation or website QA | `audit-website` and applicable focused audits; for static Figma-only work use the Figma checks instead |
+
+Example: “Create a finance dashboard in Figma” routes to `figma-designer`, `soft-polished-ui` and `icon-system` as soon as icons are present. If the dashboard includes an AI research chat, also load `affectui`. Componentizing existing screens triggers the same applicable modules, even if the user only says “make this reusable.”
+
+### Completion gate — validate, fix, re-audit
+
+Before declaring the requested work complete, check the **actual resulting artifact** against every applicable module checklist. For Figma work, inspect both the affected masters and their placed instances, then preview representative affected desktop/mobile frames. For code, run the available build/typecheck/tests and relevant runtime checks.
+
+- **Layout:** run the Auto Layout and gap audit, classify every absolute-positioned child, fix all structural violations, verify fill/hug behavior, long-content resizing, allowed gap/padding values and variable bindings. Legitimate art, charts and decorative overlays must be identified separately.
+- **Components:** inspect repeated elements, state matrices, property definitions, and actual instances. Verify editable labels/values, required button/input/card states, responsive behavior and existing prototype destinations. Components and variants must exist in the deliverable, not just be listed in notes.
+- **Icons:** verify the icon-system checklist including native icon component reuse, geometry, role-appropriate visual variant, semantic colors, target size, and instance-swap properties on every applicable Figma button/icon slot. Test the rendered nested icon after swapping, including hidden/optional slots. For code, verify semantic labels and icon props.
+- **Tokens/accessibility:** verify semantic color, spacing and radius bindings, named text styles, actual contrast, focus indication and touch targets appropriate to the platform. Check relevant theme modes and states.
+- **Scoped work:** fix failures in the changed scope. Record out-of-scope pre-existing defects separately; never silently broaden the user's task. If a required check cannot be run, use the best available evidence and record the limitation as unverified. Do not mark a blocked or unverified check as passed.
+
+After fixing failures, rerun the affected checks. Report selected modules and actual pass/fail/not-applicable/blocked outcomes with concise evidence (e.g. counts, node IDs, test results). Do not present self-estimated usage percentages as measured compliance. Completion requires every applicable in-scope check to pass, or an explicit user-approved exception; if a genuine technical blocker prevents this, finish independent work and report the outstanding checks clearly.
 
 ## Module & Reference Router
 
@@ -39,7 +78,7 @@ A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX
 
 ## End-to-End Unslop Workflow
 
-When a user asks to build, redesign, polish, showcase, or audit a product UI, follow this sequence (skip steps not relevant to the request):
+After the mandatory preflight, follow this sequence and complete the validation gate at the end (skip only steps genuinely irrelevant to the request):
 
 1. **Context & Strategy (Anti-Slop Foundation)**
    - **When slicing an existing design (Figma / Penpot / Framer / Sketch / screenshot → code):** load [design-to-code](./modules/design-to-code/SKILL.md) FIRST for strict 1:1 fidelity and **zero unrequested additions**.
@@ -71,8 +110,8 @@ When a user asks to build, redesign, polish, showcase, or audit a product UI, fo
 - **One clear hierarchy per view:** avoid generic rainbow gradients, cluttered card grids, and template SaaS clichés.
 - **Purposeful motion:** every animation explains state change, spatial relationship, or focus — never bounce everything on load.
 - **Real accessibility:** semantic HTML, focus states, keyboard support, sufficient contrast, and `prefers-reduced-motion`.
-- **Measure & verify:** run typecheck/build and audit live behavior with `audit-website` before declaring UI work done.
-- **Figma Auto Layout & `4 / 6 / 8` Gap Audit:** when generating Figma UI (cards, navbars, headers, dashboards), never leave structural children on `ABSOLUTE` positioning — use nested Auto Layout, restrict `ABSOLUTE` to true overlays/decorations, and audit every gap/padding to clean multiples of `4 / 6 / 8` (`0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64`). See [figma-designer](./modules/figma-designer/SKILL.md#auto-layout--gap-audit-zero-absolute-rule).
+- **Measure & verify:** run the applicable build/typecheck/runtime audits for code and the mandatory Figma checks for Figma-only work before declaring completion.
+- **Figma Auto Layout & `4 / 6 / 8` Gap Audit:** when generating Figma UI (cards, navbars, headers, dashboards), never leave structural children on `ABSOLUTE` positioning — use nested Auto Layout, restrict `ABSOLUTE` to true overlays/decorations, and audit every gap/padding to clean multiples of `4 / 6 / 8` (`0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96`). See [figma-designer](./modules/figma-designer/SKILL.md#auto-layout--gap-audit-zero-absolute-rule).
 - **Respect attribution:** see [sources-and-licenses.md](./references/sources-and-licenses.md) for all upstream credits and licenses.
 
 ## Validation
