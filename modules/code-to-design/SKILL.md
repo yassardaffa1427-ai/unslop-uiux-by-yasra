@@ -62,6 +62,8 @@ Bridge the real codebase into the right `unslop-UIUX` module:
 
 ## Step 3 — Interactive Micro-Animations (When Requested / Needed)
 
+When a reference website, source code, or recording is supplied for its motion, load [motion-reverse-engineering](../motion-reverse-engineering/SKILL.md) before selecting animation values. Map observed behavior to the destination's real states and use independently implemented motion with the target's visual identity.
+
 When the user asks for motion, polish, or interactive feel — **pair the micro-animation strictly with real UI states discovered in Step 1** and hand off implementation details to [figma-motion](../figma-motion/SKILL.md):
 
 | Real Code State / Trigger | Recommended Micro-Animation | Timing & Feel |

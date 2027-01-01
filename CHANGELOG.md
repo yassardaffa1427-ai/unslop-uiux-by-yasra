@@ -2,6 +2,13 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.5.0] - 2027-01-01
+
+### Added
+- **Motion Reverse Engineering** module for reference-to-project interaction transfer, with source/runtime inspection, evidence-backed motion specs, target-native implementation and desktop/mobile verification.
+- Motion routing in the master skill and Code-to-Design module.
+- Contributor documentation crediting ChatGPT (OpenAI) for the AI-assisted module contribution.
+
 ## [v1.4.0] - 2027-01-01
 
 ### Added

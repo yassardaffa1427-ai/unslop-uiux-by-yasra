@@ -58,6 +58,7 @@
 | 11 | `modules/icon-system/` | Inspired by [krystonschwarze/coolicons](https://github.com/krystonschwarze/coolicons) (MIT) | Aturan sistem icon: grid `24×24`, stroke `2px`, 5 varian (`Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`), profil `Round`/`Regular`/`Sharp`, & script audit icon Figma |
 | 12 | `modules/code-to-design/` | Curated by `yassardaffa1427-ai` | Alur **Read Codebase First → Design** (routes, komponen, props, state, tokens, data nyata) + integrasi **interactive micro-animations** native opsional |
 | 13 | `modules/design-to-code/` | Curated by `yassardaffa1427-ai` | Alur **Strict 1:1 Design-to-Code Slicing** dari Figma / Penpot / Framer / Sketch / screenshot — anti-halusinasi & larangan menambah elemen yang tidak perlu |
+| 14 | [`modules/motion-reverse-engineering/`](./modules/motion-reverse-engineering/SKILL.md) | Curated by `yassardaffa1427-ai` with ChatGPT (OpenAI) | Analisis micro-interaction dari CSS/JS, runtime browser atau rekaman, motion spec berbasis bukti, implementasi ke project pribadi, serta QA motion |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -70,6 +71,7 @@ unslop-uiux-by-yasra/
 ├── SKILL.md                          # Master router & workflow unslop-UIUX
 ├── README.md                         # Dokumentasi & cara instalasi
 ├── CHANGELOG.md                      # Release notes
+├── CONTRIBUTORS.md                  # Kontributor dan atribusi AI
 ├── LICENSE                           # Unlicense (kredit upstream tetap tercantum)
 ├── scripts/
 │   └── validate_skill.py             # Validator frontmatter & local markdown links
@@ -85,6 +87,7 @@ unslop-uiux-by-yasra/
 │   ├── figma-motion/                 # Skill animasi terpadu (Figma Motion Timeline + Motion, Lottie, Anime.js)
 │   ├── icon-system/                  # Sistem icon (Coolicons 24×24, 2px stroke, 5 varian)
 │   ├── landing-page-design/          # Skill landing page anti-slop
+│   ├── motion-reverse-engineering/  # Analisis motion referensi dan implementasi
 │   ├── remotion-best-practices/      # Router & referensi skill Remotion
 │   ├── soft-polished-ui/             # Aturan UI Soft Polished UI & Clean SaaS
 │   └── ui-video-showcase/            # Skill render video showcase React -> MP4
@@ -93,6 +96,10 @@ unslop-uiux-by-yasra/
 ```
 
 ---
+
+## Motion Reverse Engineering
+
+Contoh prompt: *Analisis hover card dan scroll animation dari website referensi, lalu adaptasikan ke project Framer saya.* Skill akan membaca konteks project, memeriksa perilaku animasi referensi, memisahkan nilai terukur dari estimasi, dan mengimplementasikan motion sesuai design system project. Mendukung native CSS/WAAPI, library motion yang sudah digunakan, Framer, serta handoff motion ke Figma.
 
 ## Cara Install
 
@@ -123,6 +130,10 @@ python scripts/validate_skill.py
 ```
 
 ---
+
+## Kontributor
+
+Lihat [CONTRIBUTORS.md](./CONTRIBUTORS.md) untuk maintainer dan kontribusi ChatGPT (OpenAI).
 
 ## Lisensi & Atribusi
 
