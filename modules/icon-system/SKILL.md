@@ -17,6 +17,10 @@ description: >-
 
 ---
 
+## Automatic activation and dependencies
+
+Load this module whenever a UI contains icons, including existing controls, list rows, navbars, input fields, category badges and Figma component migration. Do not require an explicit icon request. For Figma, also load [figma-designer](../figma-designer/SKILL.md); follow the [root completion gate](../../SKILL.md#automatic-module-routing-mandatory). Reuse the approved product family and existing component masters before introducing a new icon.
+
 ## 1. Core Geometry & Defaults
 
 | Property | Standard | Rule |
@@ -26,7 +30,7 @@ description: >-
 | **Corner Profile** | **`Round` (`4px`)** default | Matches `soft-polished-ui` cards and pill controls. Use `Regular` (`2px`) for neutral enterprise UI, `Sharp` (`0px`) only for editorial/technical aesthetics. |
 | **Stroke Caps & Joins** | `ROUND` / `ROUND` | Required on the `Round` profile for the polished, friendly look. |
 | **Icon Sizes** | `16`, `20`, `24`, `32`, `40` px | Multiples of `4` only. Never leave odd sizes like `17px`, `19px`, or `23px`. |
-| **Touch Target** | `44 × 44 px` minimum | On mobile/interactive icon buttons, wrap a `20–24px` icon in a `40–44px` Auto Layout hit area. |
+| **Touch Target** | `44 × 44 px` minimum | On mobile/interactive icon buttons, wrap a `20–24px` icon in a `44px` minimum Auto Layout hit area. |
 
 ---
 
@@ -55,7 +59,8 @@ Use one unified icon family per product and swap variants intentionally by UI ro
 2. **Preserve Overrides on Swap:** Keep internal vector layer names consistent (`primary`, `secondary`) across all 5 variants so color tokens survive instant component swapping.
 3. **Bind Semantic Color Tokens:** Bind fills/strokes to `Color System` tokens (`Icon/Default`, `Icon/Secondary`, `Icon/Subtle`, `Icon/Inverted`, `Icon/Info`, `Icon/Success`, `Icon/Warning`, `Icon/Error`) — never raw hardcoded hex values.
 4. **Auto Layout Safe Wrapping:** Keep icons at `layoutPositioning: 'AUTO'` inside buttons, nav items, chips, and list rows with `4px` or `6px` gap to adjacent text (see [figma-designer](../figma-designer/SKILL.md#auto-layout--gap-audit-zero-absolute-rule)).
-5. **No Mixing Styles in One Row:** Never mix `Round` with `Sharp`, or `Line` with `Bulk`, inside the same navigation bar, toolbar, or card action group.
+5. **Native Instance Swap (Mandatory):** every reusable icon-bearing button, input, navbar item or control exposes an independent instance-swap property per editable icon slot. Use a Boolean property for optional icons. Keep nested icons as real components/instances, choose meaningful names for properties and preserve semantic color, dimensions, spacing and layout after swaps. Test with a different compatible icon and restore the original; verify the actual rendered nested component changes, including when optional icons are enabled. Full icon-library work builds the five Style variants and requested Corner profiles; screen work reuses the variants relevant to its roles. Flag missing required variants rather than claiming full library coverage.
+6. **No Mixing Styles in One Row:** Never mix `Round` with `Sharp`, or `Line` with `Bulk`, inside the same navigation bar, toolbar, or card action group.
 
 ---
 
@@ -78,17 +83,18 @@ npm install @coolicons/svg
 
 ---
 
-## 5. Figma Icon Audit Checklist (Optional `use_figma` Pass)
+## 5. Figma Icon Audit Checklist (Mandatory)
 
-Before shipping any Figma screen or component library:
+Before shipping an affected Figma screen or component library, run the script below on the affected scope when API access exists; use an equivalent inspection if it does not. Inspect real glyph slots even if their layer names do not contain "icon" or "glyph"; this script is a starting inventory. Classify decorative/brand exceptions separately. Fix failures and repeat verification. This size check is only one part of the audit; check the entire list.
 
 ```js
-const ALLOWED_SIZES = new Set([12, 16, 20, 24, 32, 40, 48]);
+const ALLOWED_SIZES = new Set([16, 20, 24, 32, 40]);
 const issues = [];
 
-for (const node of figma.currentPage.findAll(n => n.type === 'INSTANCE' && /icon/i.test(n.name))) {
-  const w = Math.round(node.width);
-  const h = Math.round(node.height);
+const root = figma.currentPage; // or the affected screen / library section
+for (const node of root.findAll(n => n.type === 'INSTANCE' && /icon|glyph/i.test(n.name))) {
+  const w = node.width;
+  const h = node.height;
   if (w !== h) {
     issues.push({ type: 'NON_SQUARE_ICON', name: node.name, id: node.id, size: `${w}x${h}` });
   } else if (!ALLOWED_SIZES.has(w)) {
@@ -102,4 +108,6 @@ return { issueCount: issues.length, issues };
 - [ ] Consistent `2px` stroke weight on line-based variants
 - [ ] All icons square and sized to multiples of `4` (`16 / 20 / 24 / 32 / 40`)
 - [ ] Color bound to `Icon/*` semantic tokens (no raw hex)
+- [ ] Icon slots have functional instance-swap properties and optional visibility where appropriate; verify rendered icon, layout and semantic token after swap
+- [ ] Required Style and Corner coverage matches the requested library scope; active/resting glyph variants match their UI roles
 - [ ] Icon-only buttons meet `44 × 44` touch target on mobile and carry accessible labels in code
