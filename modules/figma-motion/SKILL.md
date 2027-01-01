@@ -26,7 +26,8 @@ This single module unifies **Figma Motion Timeline rules** with all animation en
 |---|---|---|
 | **Animate inside a Figma file** (with Figma MCP / `use_figma`) | Author native Figma Motion Timeline keyframes, `animationStyles`, and `timelines` on descendant nodes | Section 2 below |
 | **Design Figma motion without MCP access** (e.g., plain chat / GPT Plus) | Do **not** fake an MP4/GIF. Output a copy-ready **Figma Motion Timeline Spec Table** + Smart Animate frame breakdown | Section 3 below |
-| **Animate React / Next.js / Vue / Vanilla UI in code** | Use Motion (`motion/react`, `motion`, `motion-v`) | [references/motion.md](./references/motion.md) |
+| **Simple UI micro-interactions in code** (hover, press, focus, fade/slide, toggle) | **Native code first** — CSS `transition` / `@keyframes`, WAAPI (`element.animate()`), native platform APIs | No extra dependency |
+| **Complex React / Next.js / Vue / Vanilla UI animations** (springs, `layoutId` FLIP, scroll-linked) | Use Motion (`motion/react`, `motion`, `motion-v`) | [references/motion.md](./references/motion.md) |
 | **Play After Effects / Bodymovin JSON vector animations** | Use Lottie Web | [references/lottie-web.md](./references/lottie-web.md) |
 | **Orchestrated JS timelines, staggers, SVG/Canvas/WebGL** | Use Anime.js (`createTimeline`, `stagger`, `createScope`) | [references/anime.md](./references/anime.md) |
 | **Export a cinematic 1080p MP4 showcase of a React section** | Hand off to `ui-video-showcase` (only when MP4 requested) | [../ui-video-showcase/SKILL.md](../ui-video-showcase/SKILL.md) |
@@ -93,7 +94,8 @@ All three web animation library guides live inside this module for progressive d
 
 ## 5. Non-Negotiable Motion Guardrails
 
-1. **Purposeful choreography:** every animation clarifies state change, hierarchy, or feedback — never bounce everything on load.
+1. **Native code first:** prefer native CSS transitions/keyframes, Web Animations API (WAAPI), and platform-native APIs before adding external animation libraries.
+2. **Purposeful choreography:** every animation clarifies state change, hierarchy, or feedback — never bounce everything on load.
 2. **Compositor properties first:** prefer transform (`x`, `y`, `scale`, `rotate`), `opacity`, and `clip-path`.
 3. **Accessibility:** always account for `prefers-reduced-motion` (resting/settled state with no infinite loops).
 4. **Clean up on unmount:** always call `anim.destroy()` (Lottie) or `scope.revert()` (Anime.js).

@@ -2,6 +2,11 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.3.1] - 2027-01-01
+
+### Added
+- **Native Code First rule** in `modules/code-to-design/SKILL.md` and `modules/figma-motion/SKILL.md` — prioritize native CSS transitions/`@keyframes`, Web Animations API (WAAPI), and platform-native APIs before adding external animation libraries (`motion`, `lottie-web`, `animejs`).
+
 ## [v1.3.0] - 2027-01-01
 
 ### Added

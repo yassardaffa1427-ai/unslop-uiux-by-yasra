@@ -75,11 +75,12 @@ When the user asks for motion, polish, or interactive feel — **pair the micro-
 | **List / Card Entrance (Staggered)** | Subtle fade + `y: 12px → 0` with tight stagger (`40–60ms` per item) | `300–450ms`, `EASE_OUT` |
 
 ### Micro-Animation Guardrails
+- **Native Code First (Zero Unnecessary Dependencies):** For standard interactive micro-animations (`hover`, `press`, `focus-visible`, fade/slide, toggle, spinner, progress sweep), **always use the project's native code stack first** — native CSS `transition` / `@keyframes`, Tailwind utilities, Web Animations API (`element.animate()`), and native SVG/DOM/platform APIs (e.g., SwiftUI `withAnimation` or CSS `@starting-style`). Only install/use external libraries (`motion`, `lottie-web`, `animejs`) when the user explicitly asks or when the interaction genuinely needs shared `layoutId` FLIP, complex spring physics, multi-track timelines, or After Effects JSON playback.
 - **Figma vs. Code rule:** Inside Figma, author **Figma Motion Timeline** keyframes/styles or Smart Animate pairs — do **not** jump straight to MP4/GIF export (see [figma-motion](../figma-motion/SKILL.md)).
-- **Code engine choice:**
-  - React / Vue / JS UI state transitions → [motion.md](../figma-motion/references/motion.md)
+- **Optional external engine references (only when native code is not enough):**
+  - Complex React / Vue / JS state transitions & shared `layoutId` → [motion.md](../figma-motion/references/motion.md)
   - Designer-exported JSON icons/badges → [lottie-web.md](../figma-motion/references/lottie-web.md)
-  - Lightweight timelines, staggers, SVG/counters → [anime.md](../figma-motion/references/anime.md)
+  - Multi-track timelines, staggers, SVG/counters → [anime.md](../figma-motion/references/anime.md)
 - **Restraint:** Only animate meaningful state changes and user feedback. Keep `prefers-reduced-motion` respected everywhere.
 
 ---
