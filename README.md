@@ -118,20 +118,6 @@ unslop-uiux-by-yasra/
 
 Contoh prompt: *Analisis hover card dan scroll animation dari website referensi, lalu adaptasikan ke project Framer saya.* Skill akan membaca konteks project, memeriksa perilaku animasi referensi, memisahkan nilai terukur dari estimasi, dan mengimplementasikan motion sesuai design system project. Mendukung native CSS/WAAPI, library motion yang sudah digunakan, Framer, serta handoff motion ke Figma.
 
-## Workflow terbaru
-
-flowchart TD
-    A[Prompt pengguna] --> B[Baca SKILL.md utama]
-    B --> C[Identifikasi modul relevan]
-    C --> D[Baca modul dan referensinya]
-    D --> E[Implementasi desain]
-    E --> F[Audit kepatuhan]
-    F --> G{Standar terpenuhi?}
-    G -->|Belum| H[Perbaiki temuan]
-    H --> F
-    G -->|Ya| I[Finalisasi]
-
-
 ## Cara Install
 
 ### Antigravity / `~/.agents/skills/`
