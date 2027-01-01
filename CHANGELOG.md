@@ -2,6 +2,13 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.6.0] - 2027-01-01
+
+### Improved
+- Motion Reverse Engineering v1.1: independent implementation, seven evidence-based completion gates, source and deployment identity checks, handoff validator, and stricter accessibility/performance verification.
+- Route clone/rebuild requests through the motion evidence workflow. Maintain native-first animation and do not generate recordings, MP4 or GIF unless explicitly requested.
+- Mark the historical UI Stacks snapshot as analysis evidence only, not independent implementation or local/deployment parity.
+
 ## [v1.5.0] - 2027-01-01
 
 ### Added

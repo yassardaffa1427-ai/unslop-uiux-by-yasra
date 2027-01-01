@@ -97,7 +97,14 @@ unslop-uiux-by-yasra/
 
 ---
 
-## Motion Reverse Engineering
+## Motion Reverse Engineering v1.1 · Unslop v1.6.0
+
+**Independent implementation required:** analisis referensi, spesifikasi motion terukur, kode modular buatan sendiri, lalu verifikasi tujuh quality gate. Tidak boleh mengganti implementasi dengan salinan production bundle. Pastikan deployment memakai source target yang benar. Video/GIF hanya bila diminta.
+
+- [Completion gates](./modules/motion-reverse-engineering/references/completion-gates.md)
+- [Handoff validator](./modules/motion-reverse-engineering/scripts/check_handoff.py)
+- [Standalone Motion Reverse Engineering](https://github.com/yassardaffa1427-ai/Reverse-motion-engineering)
+- [Independent Motion Lab sample](https://github.com/yassardaffa1427-ai/Reverse-motion-engineering/tree/main/examples/motion-lab)
 
 Contoh prompt: *Analisis hover card dan scroll animation dari website referensi, lalu adaptasikan ke project Framer saya.* Skill akan membaca konteks project, memeriksa perilaku animasi referensi, memisahkan nilai terukur dari estimasi, dan mengimplementasikan motion sesuai design system project. Mendukung native CSS/WAAPI, library motion yang sudah digunakan, Framer, serta handoff motion ke Figma.
 
