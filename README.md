@@ -56,6 +56,7 @@
 | 9 | `modules/soft-polished-ui/` | Curated by `yassardaffa1427-ai` | Sistem desain **Soft Polished UI & Clean SaaS** (pastel card stages, 3+2 bento grids, pill-first controls, KPI/funnel cards, stacked folders, editorial serif/sans, mobile onboarding) |
 | 10 | `modules/figma-motion/` | Unified by `yassardaffa1427-ai` | Modul animasi terpadu: aturan **Figma Motion Timeline** (keyframes, duration, easing, `TextStagger`, anti-premature-MP4) + referensi Motion, Lottie Web & Anime.js |
 | 11 | `modules/icon-system/` | Inspired by [krystonschwarze/coolicons](https://github.com/krystonschwarze/coolicons) (MIT) | Aturan sistem icon: grid `24×24`, stroke `2px`, 5 varian (`Line`, `Duocolor`, `Duotone`, `Fill`, `Bulk`), profil `Round`/`Regular`/`Sharp`, & script audit icon Figma |
+| 12 | `modules/code-to-design/` | Curated by `yassardaffa1427-ai` | Alur **Read Codebase First → Design** (routes, komponen, props, state, tokens, data nyata) + integrasi **interactive micro-animations** opsional dengan `figma-motion` |
 
 > **Catatan ukuran repo:** `motion` (~1.67 GB), `lottie-web` (~358 MB), dan `anime` (~186 MB) adalah repositori library penuh sehingga diringkas menjadi referensi praktis di `references/` agar repo ini ringan, cepat di-clone, dan hemat token.
 
@@ -77,6 +78,7 @@ unslop-uiux-by-yasra/
 ├── modules/
 │   ├── affectui/                     # Skill resmi affectUI
 │   ├── audit-website/                # Koleksi skill audit website squirrelscan
+│   ├── code-to-design/               # Alur baca context codebase -> design + micro-animations
 │   ├── figma-designer/               # Skill desain Figma
 │   ├── figma-motion/                 # Skill animasi terpadu (Figma Motion Timeline + Motion, Lottie, Anime.js)
 │   ├── icon-system/                  # Sistem icon (Coolicons 24×24, 2px stroke, 5 varian)

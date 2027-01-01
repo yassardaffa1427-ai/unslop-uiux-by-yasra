@@ -2,6 +2,14 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [v1.3.0] - 2027-01-01
+
+### Added
+- **`modules/code-to-design/SKILL.md`** — mandatory **Read Codebase First → Design** workflow:
+  - Inspects routes, design tokens, components/props, real data shapes & edge states (`Loading`, `Empty`, `Error`, `Populated`), user flows, and copy/i18n before designing.
+  - Integrates optional **interactive micro-animations** mapped directly to real code states (hover/press, tabs/filters, toggles, async actions, drawers/modals, KPI bars, staggered entrances) paired with `modules/figma-motion/`.
+- Updated root `SKILL.md` router/workflow and `README.md`.
+
 ## [v1.2.2] - 2026-12-31
 
 ### Added
