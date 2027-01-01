@@ -51,7 +51,7 @@ Setelah implementasi, agent wajib memeriksa hasil aktual, memperbaiki temuan, da
 
 ---
 
-## Isi & Sumber (8 Repositori)
+## Isi & Sumber (14 Repositori)
 
 | # | Modul / Referensi | Sumber GitHub | Fungsi Utama |
 |---|---|---|---|
@@ -117,6 +117,11 @@ unslop-uiux-by-yasra/
 - [Independent Motion Lab sample](https://github.com/yassardaffa1427-ai/Reverse-motion-engineering/tree/main/examples/motion-lab)
 
 Contoh prompt: *Analisis hover card dan scroll animation dari website referensi, lalu adaptasikan ke project Framer saya.* Skill akan membaca konteks project, memeriksa perilaku animasi referensi, memisahkan nilai terukur dari estimasi, dan mengimplementasikan motion sesuai design system project. Mendukung native CSS/WAAPI, library motion yang sudah digunakan, Framer, serta handoff motion ke Figma.
+
+## Workflow terbaru
+
+<img width="722" height="1684" alt="image" src="https://github.com/user-attachments/assets/d168ec0f-5563-41d0-a11d-4541160d59fc" />
+
 
 ## Cara Install
 
