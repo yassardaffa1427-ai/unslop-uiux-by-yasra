@@ -2,6 +2,13 @@
 
 All notable changes to `unslop-UIUX` are documented here.
 
+## [Unreleased]
+
+### Improved
+- Mandatory automatic module routing from short product prompts, including dependency loading when individual modules are invoked.
+- Evidence-based completion gate for Auto Layout, gap and token binding, component state coverage, icon instance swaps, accessibility and prototype preservation; fix and re-audit before reporting completion.
+- Align Figma spacing and icon-system requirements, and document scoped exceptions and blocked checks.
+
 ## [v1.6.0] - 2027-01-01
 
 ### Improved
