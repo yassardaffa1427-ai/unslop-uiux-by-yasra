@@ -18,6 +18,10 @@ A clean, modern, high-craft UI system built on **airy off-white canvases**, **cr
 
 ---
 
+## Automatic dependencies
+
+When this style is used in Figma, read [figma-designer](../figma-designer/SKILL.md) first. For all icon-bearing UI, read [icon-system](../icon-system/SKILL.md). Apply the [root completion gate](../../SKILL.md#automatic-module-routing-mandatory) to the affected artifact: audit actual Auto Layout, gaps and token bindings, inspect components and meaningful states, verify icon swaps, and fix/re-audit before completion. Follow the approved existing project direction instead of silently replacing brand, layouts or components.
+
 ## 1. Visual DNA (Core Principles)
 
 1. **Light, Airy Canvas + Crisp White Cards:** Never put pure white `#FFFFFF` on pure white. Always place white cards on a cool off-white canvas (`#F5F5F7`–`#F7F8FA`) or a very soft pastel-tinted wash.
