@@ -120,7 +120,16 @@ Contoh prompt: *Analisis hover card dan scroll animation dari website referensi,
 
 ## Workflow terbaru
 
-<img width="722" height="1684" alt="image" src="https://github.com/user-attachments/assets/d168ec0f-5563-41d0-a11d-4541160d59fc" />
+flowchart TD
+    A[Prompt pengguna] --> B[Baca SKILL.md utama]
+    B --> C[Identifikasi modul relevan]
+    C --> D[Baca modul dan referensinya]
+    D --> E[Implementasi desain]
+    E --> F[Audit kepatuhan]
+    F --> G{Standar terpenuhi?}
+    G -->|Belum| H[Perbaiki temuan]
+    H --> F
+    G -->|Ya| I[Finalisasi]
 
 
 ## Cara Install
