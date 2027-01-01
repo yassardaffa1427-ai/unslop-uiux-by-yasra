@@ -6,6 +6,16 @@
 
 ---
 
+## Automatic Module Routing & Compliance
+
+Cukup tulis kebutuhan produk, misalnya `@unslop-uiux buat dashboard finance di Figma`. Agent wajib membaca semua modul yang relevan sebelum pengerjaan (Figma Designer, Icon System, Soft Polished UI, dan AffectUI jika ada AI chat). Standar Auto Layout, token, component variant, icon swap dan aksesibilitas berlaku otomatis.
+
+Setelah implementasi, agent wajib memeriksa hasil aktual, memperbaiki temuan, dan menjalankan ulang validasi. Hasil akhir mencatat modul yang dipakai, bukti pemeriksaan, dan keterbatasan. Ini merupakan aturan workflow bagi agent, bukan jaminan teknis bahwa setiap platform akan selalu mematuhinya.
+
+[Lihat aturan utama](./SKILL.md#automatic-module-routing-mandatory).
+
+---
+
 ## Contoh Hasil
 
 <p align="center">
