@@ -14,7 +14,7 @@ description: >-
 
 # unslop-UIUX
 
-A unified, progressive-disclosure skill pack that combines **8 open-source UI/UX, motion, video, and website QA sources** into one workflow. Load every applicable module and required reference for the current step, while leaving unrelated modules unloaded.
+A unified, progressive-disclosure skill pack that combines **9 upstream UI/UX, motion, video, and website QA sources** into one workflow. Load every applicable module and required reference for the current step, while leaving unrelated modules unloaded.
 
 ## Automatic Module Routing (Mandatory)
 

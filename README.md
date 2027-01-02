@@ -2,7 +2,7 @@
 
 > **Unified UI/UX, AI-Agent UI, Motion, Video Showcase & Website Audit Skill Pack** by `yassardaffa1427-ai`.
 
-`unslop-UIUX` menggabungkan **8 repositori open-source** terbaik menjadi satu skill terpadu berkonsep *progressive disclosure* — jadi AI coding agent (Antigravity, Claude Code, Codex, Cursor, dll.) hanya memuat modul yang dibutuhkan agar hemat context dan tetap tajam.
+`unslop-UIUX` menggabungkan **9 repository upstream** menjadi satu skill terpadu berkonsep *progressive disclosure* — jadi AI coding agent (Antigravity, Claude Code, Codex, Cursor, dll.) hanya memuat modul yang dibutuhkan agar hemat context dan tetap tajam.
 
 ---
 
@@ -82,7 +82,7 @@ unslop-uiux-by-yasra/
 ├── README.md                         # Dokumentasi & cara instalasi
 ├── CHANGELOG.md                      # Release notes
 ├── CONTRIBUTORS.md                  # Kontributor dan atribusi AI
-├── LICENSE                           # Unlicense (kredit upstream tetap tercantum)
+├── LICENSE                           # Unlicense (hanya materi orisinal)
 ├── scripts/
 │   └── validate_skill.py             # Validator frontmatter & local markdown links
 ├── assets/
@@ -102,7 +102,7 @@ unslop-uiux-by-yasra/
 │   ├── soft-polished-ui/             # Aturan UI Soft Polished UI & Clean SaaS
 │   └── ui-video-showcase/            # Skill render video showcase React -> MP4
 └── references/
-    └── sources-and-licenses.md       # Atribusi lengkap & lisensi 8 sumber
+    └── sources-and-licenses.md       # Atribusi lengkap & lisensi 9 sumber
 ```
 
 ---
@@ -154,4 +154,6 @@ Lihat [CONTRIBUTORS.md](./CONTRIBUTORS.md) untuk maintainer dan kontribusi AI (C
 
 ## Lisensi & Atribusi
 
-Repo wrapper ini berada di bawah [LICENSE](./LICENSE). Seluruh modul dan referensi yang disertakan tetap tunduk pada lisensi masing-masing penulis aslinya — lihat detail lengkap di [references/sources-and-licenses.md](./references/sources-and-licenses.md).
+[LICENSE](./LICENSE) (Unlicense) hanya berlaku untuk materi orisinal yang dapat didedikasikan ke domain publik oleh penulisnya. Materi upstream tetap tunduk pada hak cipta dan lisensi masing-masing. Lihat [NOTICE.md](./NOTICE.md) dan [references/sources-and-licenses.md](./references/sources-and-licenses.md) untuk pemetaan dan salinan lisensi.
+
+Materi Remotion mengikuti [Remotion License](./modules/remotion-best-practices/LICENSE.md), bukan MIT atau Unlicense. Izin redistribusi materi Remotion yang disertakan belum dikonfirmasi; verifikasi izin yang berlaku atau kecualikan materi tersebut sebelum distribusi ulang.
