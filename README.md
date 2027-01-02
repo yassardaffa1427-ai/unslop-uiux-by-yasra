@@ -1,8 +1,8 @@
 # Workflow UIUX by Yasra
 
-> Design with reasoning, not just instructions.
+A collection of UI/UX skills that guides AI agents through design, implementation, and review.
 
-A modular UI/UX skill pack for AI agents, covering design, implementation, motion and quality assurance. Agents load relevant modules on demand and validate the actual output before completion.
+Build interfaces from scratch or improve existing designs without losing their visual identity. Each workflow defines how agents handle Auto Layout, responsive layouts, component reuse, spacing, and design validation.
 
 ## Workflow
 
@@ -10,9 +10,9 @@ A modular UI/UX skill pack for AI agents, covering design, implementation, motio
 | --- | --- |
 | Brief → foundations → components → screens | Source analysis → component mapping → bottom-up Auto Layout → visual audit |
 
-Both workflows prioritize responsive layouts, consistent 4/6/8 spacing, reusable components and visual quality. Refactoring preserves the approved design and existing tokens.
+Use consistent 4/6/8 spacing, reuse existing components, and test layouts at different viewport widths. When refactoring, preserve the approved design and existing tokens.
 
-## Capabilities
+## What it does
 
 | Area | Modules |
 | --- | --- |
@@ -53,7 +53,7 @@ Example prompts:
 
 ## Validation
 
-Read [SKILL.md](./SKILL.md) for routing and completion rules. Agents must inspect, fix and re-audit the actual artifact. These instructions do not guarantee compliance across every agent or platform.
+Read [SKILL.md](./SKILL.md) for routing and completion rules. Inspect the output, fix issues, and repeat the audit. Results depend on the agent and its available tools.
 
 ```bash
 python scripts/validate_skill.py
