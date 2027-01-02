@@ -14,6 +14,10 @@ Setelah implementasi, agent wajib memeriksa hasil aktual, memperbaiki temuan, da
 
 [Lihat aturan utama](./SKILL.md#automatic-module-routing-mandatory).
 
+<p align="center">
+  <img src="./assets/unslop-architecture.svg" alt="Unslop UIUX architecture: master skill, design, engineering, motion and QA modules, and validation loop" width="680" />
+</p>
+
 ---
 
 ## Contoh Hasil
