@@ -1,11 +1,17 @@
 ---
 name: motion-reverse-engineering
-description: Analyze a reference website, codebase, or recording to understand micro-interactions, motion timing, easing, scroll effects, and transitions, then implement equivalent behavior with an original visual treatment in the user's existing project. Use for motion audits, website clone and rebuild requests, motion-inspired redesigns, and reference-to-code or reference-to-Figma animation transfer. Require independent implementation and evidence-based verification.
+description: Analyze a reference website, codebase, or recording to understand micro-interactions, motion timing, easing, scroll effects, and transitions, then implement equivalent behavior with an original visual treatment in the user's existing project. Use for motion audits, scoped interaction rebuilds, motion-inspired redesigns, and reference-to-code or reference-to-Figma animation transfer. Require independent implementation and evidence-based verification.
 ---
 
 # Motion Reverse Engineering
 
 Translate observable interaction behavior into a measured motion specification, then adapt it to the target's existing design and technical architecture. Preserve the target's content, visual identity, component contracts, and accessibility.
+
+## Reference ethics
+
+- For a third-party site, identify the interaction and the user need it serves. For example, study how a drawer reverses when dismissed mid-animation, then apply that behavior to the destination project's own navigation.
+- Treat a public URL or recording as permission to observe only. If someone asks for a whole-site replica or a recognizable page-by-page match, establish whether they own the design or have explicit permission for that scope. While permission is unclear, provide a motion audit and propose an original implementation with its own layout, content and visual identity.
+- Check reuse rights separately for logos, illustrations, fonts, copy and code. Use project-owned or appropriately licensed materials and retain required attribution. In the handoff, identify the reference, the behaviors adapted and any authorized material reused.
 
 ## Non-negotiable completion gates
 
