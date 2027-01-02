@@ -150,7 +150,7 @@ python scripts/validate_skill.py
 
 ## Kontributor
 
-Lihat [CONTRIBUTORS.md](./CONTRIBUTORS.md) untuk maintainer dan kontribusi ChatGPT (OpenAI).
+Lihat [CONTRIBUTORS.md](./CONTRIBUTORS.md) untuk maintainer dan kontribusi AI (ChatGPT/Codex & Gemini).
 
 ## Lisensi & Atribusi
 
