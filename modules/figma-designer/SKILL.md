@@ -17,6 +17,30 @@ Follow the [root automatic routing and completion gate](../../SKILL.md#automatic
 
 For Figma-only tasks, the checks below are design-level checks. Do not claim implemented keyboard/screen-reader behavior without runtime evidence. For an existing file, audit and repair the affected scope while preserving approved layouts, content, interactions and brand; report unrelated defects separately.
 
+## Context-aware workflow (mandatory)
+
+Choose Design from Scratch for new UI and follow the Workflow below. Choose Design Refactoring for imported/cloned GitHub UI or existing approved frames, including Auto Layout-only requests. Refactoring takes precedence over default styling, foundation creation, component matrices, token binding and checklist requirements below where they conflict with approved source or user scope. Preserve visual identity, typography, tokens, content and interactions; do not create variants or tokens outside scope.
+
+### Design Refactoring — bottom-up
+
+1. Inspect source code when available (CSS flex/grid, alignment, gap, padding, sizing, breakpoints, reusable components and props). Load code-to-design when applicable. Record unavailable source rather than inventing it.
+2. Capture baseline screenshot and geometry; duplicate target for rollback when possible. Inventory main components, variants and instances across affected pages; map repeated controls to compatible existing components.
+3. Refactor atomic controls FIRST: buttons, inputs, badges, chips and icon-label groups. Verify original size and longer labels before proceeding. Then content groups, cards/widgets, sections and page shell. Never bulk-convert the whole page or advance while a child fails.
+4. Reuse compatible existing instances/variants from the start; preserve overrides and prototype links. New component consolidation follows stable layout; advanced variants/properties only when in scope. Do not detach or recreate compatible masters. Report exceptions.
+5. Compare each changed group against baseline at original dimensions; repair or revert unintended changes before advancing. Audit actual placed instances and responsive behavior, not just masters or Auto Layout counts.
+
+### Sizing and alignment decision tree
+
+- HUG for intrinsic content (compact button with padding); FIXED only for intentional dimensions (icon, media aspect, specified column); FILL for available parent space (full-width button or text column). Verify parent has resolved size on that axis; avoid circular HUG/FILL dependencies.
+- Center compact buttons using parent CENTER alignment and button HUG; for full-width buttons use FILL and center contents. For centered text use FILL and textAlignHorizontal CENTER where appropriate. Never calculate left/right padding or insert dummy spacers to simulate centering. Use SPACE_BETWEEN or a justified flexible child for distributed rows.
+- Padding is internal inset; gap is sibling separation; alignment is position. Asymmetric padding requires a real design reason. Review suspicious padding even if on the spacing scale.
+- Preserve genuine overlays, chart artwork and decorative layers; classify exceptions instead of forcing structural Auto Layout onto artwork. Avoid redundant wrappers.
+- Responsive: use flexible widths, wrapping, min/max sizing and text auto-resize as appropriate. Test applicable widths (320, 390, 768, 1024, 1440, 1920 px) and long text/additional content. Respect source breakpoints; use separate responsive frames or variants when structural changes are needed, since Figma Auto Layout is not CSS media queries. Do not claim responsive success solely from valid spacing.
+
+### Semantic completion gate
+
+In addition to the structural script, inspect PADDING_AS_POSITION, INCORRECT_SIZING, UNUSED_MAIN_COMPONENT, DUPLICATE_COMPONENT, UNNECESSARY_DETACH, INCORRECT_VARIANT, CONTENT_OVERFLOW, VISUAL_REGRESSION and RESPONSIVE_FAILURE. These are contextual review checks, not automatically detected by the structural script. Record evidence (node IDs, before/after previews, widths, actual instance bindings), fix and re-audit. Mark unavailable checks unverified; never equate zero structural findings with visual success.
+
 ## Workflow
 
 1. **Check the file first.** List local variable collections and text styles, and search the file's libraries (`search_design_system`) for variables, styles and components. Reuse what exists before creating anything.
@@ -65,9 +89,9 @@ For Figma-only tasks, the checks below are design-level checks. Do not claim imp
 
 ## Spacing
 
-- Use bound `spacing/*` number variables for the approved 4 / 6 / 8 rhythm: 0, 4, 6 (micro-gap only), 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96. Reuse existing equivalent variables; create a missing 6 or 20 token where needed. The legacy 2 token is retained for existing non-layout uses, not structural padding or gap.
+- Use bound `spacing/*` number variables for the approved 4 / 6 / 8 rhythm: 0, 4, 6 (micro-gap only), 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96. Reuse existing equivalent variables; create a missing 6 or 20 token where needed. The legacy 2 token is retained for existing non-layout uses, not structural padding or gap.
 - Bind `paddingTop/Right/Bottom/Left` and `itemSpacing` to them with `setBoundVariable`. Give spacing variables the `GAP` scope, which covers both padding and gap.
-- When a design value falls between tokens, snap it to the nearest token and bind it.
+- Default small/component spacing uses multiples of 4 through 32, with 6 reserved for micro/compact roles; macro spacing above 32 uses multiples of 8. Preserve approved source spacing and external tokens during refactoring; document exceptions rather than snapping away visual fidelity. Reuse existing tokens and only create missing tokens when authorized.
 - Main buttons use 8 vertical padding (`spacing/75`) and 12 horizontal (`spacing/100`).
 
 ## Auto Layout & Gap Audit (Zero-Absolute Rule)
@@ -87,8 +111,8 @@ Generated Figma UI **must never leave structural layout elements floating with `
 ### 2. Gap & Padding Audit (Multiples of `4 / 6 / 8`)
 Every `itemSpacing` (gap), `counterAxisSpacing`, and frame padding (`paddingTop/Right/Bottom/Left`) must snap strictly to the **`4 / 6 / 8` rhythm**:
 
-- **Allowed gap/padding values:** `0`, **`4`**, **`6`** *(micro-gap only: icon+label, badge, compact chip)*, **`8`**, `12`, `16`, `20`, `24`, `32`, `40`, `48`, `64`, `80`, `96`.
-- **Forbidden awkward values:** `1`, `2` *(except 1px divider line height)*, `3`, `5`, `7`, `9`, `10`, `11`, `13`, `14`, `15`, `17`, `18`, `19`, `21`, `22`, `23`, etc. Snap them to the nearest `4 / 6 / 8` step!
+- **Allowed gap/padding values:** `0`, **`4`**, **`6`** *(micro-gap only: icon+label, badge, compact chip)*, **`8`**, `12`, `16`, `20`, `24`, `28`, `32`, `40`, `48`, `56`, `64`, `72`, `80`, `88`, `96` (and multiples of 8 above 96).
+- **Forbidden awkward values:** `1`, `2` *(except 1px divider line height)*, `3`, `5`, `7`, `9`, `10`, `11`, `13`, `14`, `15`, `17`, `18`, `19`, `21`, `22`, `23`, etc. For new design snap to the appropriate scale; for refactoring preserve approved source exceptions and document them.
 - **Mapping quick guide:**
   - Tight icon ↔ label / badge dot / chip internal: `4` or `6`
   - Related items in a row / compact card elements: `8` or `12`
@@ -99,11 +123,11 @@ Every `itemSpacing` (gap), `counterAxisSpacing`, and frame padding (`paddingTop/
 After generating or updating any screen/card/navbar/dashboard, run this read-only audit pass and fix every reported issue before reporting done:
 
 ```js
-const ALLOWED_GAPS = new Set([0, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96]);
+const ALLOWED_GAPS = new Set([0, 4, 6, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96]);
 const root = figma.currentPage; // or target screen frame
 const issues = [];
 
-for (const node of root.findAll(n => 'layoutMode' in n)) {
+for (const node of [root, ...root.findAll(n => 'layoutMode' in n)].filter(n => 'layoutMode' in n && 'children' in n)) {
   if (node.layoutMode === 'NONE' && node.children.length > 1) {
     issues.push({ type: 'NO_AUTOLAYOUT', name: node.name, id: node.id, children: node.children.length });
   }
@@ -120,7 +144,7 @@ for (const node of root.findAll(n => 'layoutMode' in n)) {
       pB: node.paddingBottom, pL: node.paddingLeft,
     };
     for (const [k, v] of Object.entries(vals)) {
-      if (typeof v === 'number' && !ALLOWED_GAPS.has(v)) {
+      if (typeof v === 'number' && !(ALLOWED_GAPS.has(v) || (v > 96 && v % 8 === 0))) {
         issues.push({ type: 'BAD_GAP', name: node.name, id: node.id, field: k, value: v });
       }
     }
@@ -129,7 +153,7 @@ for (const node of root.findAll(n => 'layoutMode' in n)) {
 return { issueCount: issues.length, issues };
 ```
 
-> Review every 6px gap against its actual micro-gap role, regardless of the layer name. Review every `ABSOLUTE_CHILD`: keep only true decorative/overlay exceptions; refactor all structural cards, navbars, headers, and dashboard items to `AUTO` inside nested Auto Layout. Snap every `BAD_GAP` to the nearest `4 / 6 / 8` multiple.
+> Review every 6px gap against its actual micro-gap role, regardless of the layer name. Review every `ABSOLUTE_CHILD`: keep only true decorative/overlay exceptions; refactor all structural cards, navbars, headers, and dashboard items to `AUTO` inside nested Auto Layout. Resolve every `BAD_GAP` using the active spacing standard or document a source-preservation exception. Include the target root itself in the audit.
 
 ## Corner radius
 
@@ -268,11 +292,15 @@ Collection `spacing`, one mode, `FLOAT`, scope `GAP`.
 | spacing/200 | 16 |
 | spacing/250 | 20 |
 | spacing/300 | 24 |
+| spacing/350 | 28 |
 | spacing/400 | 32 |
 | spacing/500 | 40 |
 | spacing/600 | 48 |
+| spacing/650 | 56 |
 | spacing/700 | 64 |
+| spacing/750 | 72 |
 | spacing/800 | 80 |
+| spacing/850 | 88 |
 | spacing/900 | 96 |
 
 ### Radius
